@@ -354,59 +354,70 @@ html[data-scene='wangshu-station']
   display: none;
 }
 
-@media (max-width: 740px) and (orientation: portrait) {
-  .scene-view-controls {
-    position: fixed;
-    z-index: 150;
-    inset: 0 0 auto;
-    padding: 8px 12px;
-    color: var(--scene-ink);
-    background: var(--scene-surface);
-    border-bottom: 1px solid var(--scene-line);
-    font:
-      13px/1.35 system-ui,
-      sans-serif;
-  }
-  .scene-view-controls div {
+.scene-view-controls {
+  position: fixed;
+  z-index: 150;
+  inset: 0 0 auto;
+  padding: 6px 12px;
+  color: var(--scene-ink);
+  background: var(--scene-surface);
+  border-bottom: 1px solid var(--scene-line);
+  font:
+    13px/1.35 system-ui,
+    sans-serif;
+}
+.scene-view-controls div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.scene-view-controls a,
+.scene-view-controls button {
+  color: var(--scene-accent);
+  font: inherit;
+  min-height: 40px;
+  min-width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.scene-view-controls button {
+  padding: 4px 12px;
+  border: 1px solid var(--scene-line);
+  background: var(--scene-soft);
+  border-radius: 5px;
+}
+.scene-view-controls .scene-pan-controls {
+  justify-content: center;
+  margin-top: 4px;
+}
+.scene-viewport.scene-viewport-compact {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.scene-viewport-compact .scene-extent {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (orientation: landscape) {
+  .scene-view-controls:not([hidden]) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
   }
-  .scene-view-controls a,
-  .scene-view-controls button {
-    color: var(--scene-accent);
-    font: inherit;
-    min-height: 32px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
+  .scene-view-controls .scene-pan-controls {
+    margin-top: 0;
   }
-  .scene-view-controls button {
-    padding: 4px 12px;
-    border: 1px solid var(--scene-line);
-    background: var(--scene-soft);
-    border-radius: 5px;
-  }
-  .scene-pan-controls {
-    margin-top: 5px;
-  }
-  .scene-viewport.scene-viewport-compact {
-    display: block;
-    position: fixed;
-    inset: 84px 0 0;
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-  .scene-viewport-compact .scene-extent {
-    display: block;
-    position: relative;
-    overflow: hidden;
-  }
-  .scene-view-controls:has(.scene-pan-controls[hidden]) ~ * .scene-viewport-compact,
-  .scene-view-controls:has(.scene-pan-controls[hidden]) ~ .scene-viewport-compact {
-    top: 49px;
-  }
+}
+
+@media (max-width: 740px) and (orientation: portrait) {
   html[data-scene] :is(.orientation-note, .portrait-hint, .mobile-hint) {
     display: none;
   }

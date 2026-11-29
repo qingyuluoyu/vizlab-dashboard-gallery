@@ -46,6 +46,50 @@ test('窄屏可以在完整画面和可滚动的放大操作之间切换', async
   expect(await width()).toBeLessThanOrEqual(390);
 });
 
+test.describe('触屏大屏的横竖屏布局', () => {
+  test.use({ hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+
+  test('手机横屏能滚动查看风电图表并返回展厅', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/wind.html');
+    const toolbar = page.getByRole('navigation', { name: '大屏视图' });
+    const viewport = page.locator('.scene-viewport');
+    await expect(toolbar).toBeVisible({ timeout: 3000 });
+    await toolbar.getByRole('button', { name: '向下查看' }).tap();
+    expect(await viewport.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    const legend = page.locator('[data-series="speed"]');
+    await legend.tap();
+    await expect(legend).toHaveAttribute('aria-pressed', 'false');
+    const controls = await toolbar.boundingBox();
+    const frame = await viewport.boundingBox();
+    expect(frame.y).toBeGreaterThanOrEqual(controls.y + controls.height - 1);
+    await toolbar.getByRole('button', { name: '查看总览' }).tap();
+    expect(await viewport.evaluate((node) => node.scrollHeight)).toBeLessThanOrEqual(
+      Math.ceil((await viewport.boundingBox()).height) + 1,
+    );
+    await toolbar.getByRole('link', { name: '返回展厅' }).tap();
+    await expect(page).toHaveURL(/\/home\.html$/);
+  });
+
+  test('全球链路竖屏图表独立排版，旋转屏幕后可继续操作', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/earth-link.html');
+    const toolbar = page.getByRole('navigation', { name: '大屏视图' });
+    const chart = page.locator('#throughput-chart');
+    await expect(chart).toBeVisible();
+    expect((await chart.boundingBox()).width).toBeLessThan(390);
+    await page.getByRole('button', { name: '在地图上选择悉尼' }).tap();
+    await expect(page.locator('#site-name')).toHaveText('悉尼');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(toolbar).toBeVisible();
+    await expect(page.locator('#site-name')).toHaveText('悉尼');
+    await page.getByRole('button', { name: '在地图上选择洛杉矶' }).tap();
+    await expect(page.locator('#site-name')).toHaveText('洛杉矶');
+    await toolbar.getByRole('link', { name: '返回展厅' }).tap();
+    await expect(page).toHaveURL(/\/home\.html$/);
+  });
+});
+
 test('风电在没有三维支持时显示机组图，仍能切换监测数据', async ({ page }) => {
   await page.addInitScript(() => {
     const context = HTMLCanvasElement.prototype.getContext;

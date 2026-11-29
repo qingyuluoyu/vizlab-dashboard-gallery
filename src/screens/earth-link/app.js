@@ -253,7 +253,9 @@ get('total-rate').textContent = stations
   .toFixed(2);
 selectStation(stations[0], false);
 updateMotion();
-VizLabRuntime.mountStage(screen, 1920, 1080, scene.resize);
+VizLabRuntime.mountStage(screen, 1920, 1080, scene.resize, {
+  reflow: '(max-width: 760px) and (orientation: portrait)',
+});
 VizLabRuntime.onDispose(() => {
   clearInterval(clockTimer);
   events.abort();
