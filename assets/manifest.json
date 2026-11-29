@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "path": "assets/art/factory-fallback.png",
+      "source": "ImageGen; docs/assets.md",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "f49a0b2b32c69dd7f445f0638f2bb20e36955497924a4ecf0fb7df45de75f74b"
+    },
+    {
+      "path": "assets/art/population-header.png",
+      "source": "ImageGen; docs/assets.md",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "79f09126df33a198ca48388b70e4f2e2a0105f67556638ee4f5b1578a4e667f5"
+    },
+    {
+      "path": "assets/geo/china-outline.json",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "1db3030b11abea237d572ee3bf0c38204fb1818715e1af440bd362830abeb850",
+      "upstream": [
+        "admin1"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/geo/china.json",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "171ac065e4f8b0b3c405bcdbe48ef9cde144345cd8fc828dfd35c415c8c097a8",
+      "upstream": [
+        "admin1"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/geo/countries.json",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "043ee64d26d4e6f3874b86bb605f2a4192eadbdb49d69392ee53dd13e4d8fb07",
+      "upstream": [
+        "countries"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/geo/relief-metadata.json",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "ed2edf478326d12881b0a32228a90eec39698e6c6550a2390a2d086b5ddd028f",
+      "upstream": [
+        "relief",
+        "land"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/models/factory-campus.glb",
+      "source": "src/screens/factory/model.js",
+      "license": "MIT",
+      "status": "original",
+      "sha256": "a2c4f8fdc87cd0ffc75d69c06b24ce6f0a502c67e81986f4611eb6ddc1043a40"
+    },
+    {
+      "path": "assets/previews/factory.webp",
+      "source": "Recorded from project page",
+      "license": "Composite; underlying asset restrictions apply",
+      "status": "composite",
+      "sha256": "b8cc89c14fe49e05bfbb862ec439d8b26baa431eb604deabfbb059c2e0885ac2"
+    },
+    {
+      "path": "assets/previews/inspection.webp",
+      "source": "Recorded from project page",
+      "license": "Composite; underlying asset restrictions apply",
+      "status": "composite",
+      "sha256": "4949ed79f99a3c8a67f83f8c01f96c70c5846923e28d0e79b196326fdb52237a"
+    },
+    {
+      "path": "assets/previews/population.webp",
+      "source": "Recorded from project page",
+      "license": "Composite; underlying asset restrictions apply",
+      "status": "composite",
+      "sha256": "671add2fcaae373c97dc184a29b13013d157cc6d38b548fe912d42187b2f9339"
+    },
+    {
+      "path": "assets/art/wind-model-preview.webp",
+      "source": "Screenshot of the wind page cropped to the turbine stage",
+      "license": "Composite; underlying asset restrictions apply",
+      "status": "composite",
+      "sha256": "3f3c0e98516eb09dcaad8f7194d2381d00b7d8e907f334bd550d7945e5be426d"
+    },
+    {
+      "path": "assets/previews/wind.webp",
+      "source": "Recorded from project page",
+      "license": "Composite; underlying asset restrictions apply",
+      "status": "composite",
+      "sha256": "18b17c3baff16cfc07532d826e506752283d0adb649ffa2ec8ba1631c03a1bb2"
+    },
+    {
+      "path": "assets/textures/earth-day.jpg",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "ec404d1a0cf0014b849c20bf594c43a87a27d01898e7594cc107ea998eb00098",
+      "upstream": [
+        "day",
+        "land"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/textures/earth-night.png",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "0db81abe6eaf1e9977226b8a74417db16c6a12d9d2e55e5c6175d98d20260d44",
+      "upstream": [
+        "places",
+        "land"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/textures/earth-normal.jpg",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "c0c293d59a28abfd2d516d80d2bf9f592274a1896e73f71ad073345a5f0a4d9b",
+      "upstream": [
+        "relief"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/textures/factory-grid.png",
+      "source": "Original mathematical texture; scripts/prepare_assets.py",
+      "license": "MIT",
+      "status": "original",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "sha256": "2807b9a28eec8a46533ae30ff7faa46dbdac6aa3c2215c96095a37ca2178dea8"
+    },
+    {
+      "path": "assets/textures/relief.png",
+      "source": "Natural Earth; config/asset-sources.json",
+      "license": "Public domain",
+      "status": "verified",
+      "sha256": "e71b2a61ee1779c24af681351435b5e4312d4017f0e160f69e8f0b363c7a227c",
+      "upstream": [
+        "relief",
+        "land"
+      ],
+      "licenseEvidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py"
+    },
+    {
+      "path": "assets/vendor/d3.min.js",
+      "source": "https://github.com/d3/d3/tree/v7.9.0",
+      "license": "ISC",
+      "status": "verified",
+      "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+    },
+    {
+      "path": "assets/vendor/three.min.js",
+      "source": "https://github.com/mrdoob/three.js/tree/r160",
+      "license": "MIT",
+      "status": "verified",
+      "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+    },
+    {
+      "path": "assets/previews/agriculture.webp",
+      "source": "Actual page capture of owner-authorized Astra adaptation; docs/astra-cases.md",
+      "license": "Composite; owner-authorized generated decoration and MIT code",
+      "status": "composite",
+      "sha256": "484722064dca5ee134ca2c568f7b15013f92a30aa5ef427f39624c9208df1d8f"
+    },
+    {
+      "path": "assets/previews/industry.webp",
+      "source": "Actual page capture of owner-authorized Astra adaptation; docs/astra-cases.md",
+      "license": "Composite; owner-authorized generated decoration and MIT code",
+      "status": "composite",
+      "sha256": "a1eae50232216666c6e9a41cc89099b2727c8c87983fce484daf4e5f50875eda"
+    },
+    {
+      "path": "assets/previews/park.webp",
+      "source": "Actual page capture of owner-authorized Astra adaptation; docs/astra-cases.md",
+      "license": "Composite; owner-authorized generated decoration and MIT code",
+      "status": "composite",
+      "sha256": "54483863b6dee284dff730116d13da090c35b7d19638169c5322be23c7151647"
+    },
+    {
+      "path": "assets/art/astra/agriculture-header.png",
+      "source": "Owner-authorized project-generated decoration; big-screen-astra@d20e80789dee708faff031df840d03d2af8efd72; docs/licensing/astra-owner-permission.txt",
+      "license": "Owner-authorized generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "74f567c684cbfa84d79a9913c86e2251084bfae9729a21a0c24ff6e8ca36e19d"
+    },
+    {
+      "path": "assets/art/astra/industry-header.png",
+      "source": "Owner-authorized project-generated decoration; big-screen-astra@d20e80789dee708faff031df840d03d2af8efd72; docs/licensing/astra-owner-permission.txt",
+      "license": "Owner-authorized generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "9137f49424e2c231d16cbdece2268bf412631f58e88c1cda370dd5a125d9710a"
+    },
+    {
+      "path": "assets/art/astra/park-header.png",
+      "source": "Owner-authorized project-generated decoration; big-screen-astra@d20e80789dee708faff031df840d03d2af8efd72; docs/licensing/astra-owner-permission.txt",
+      "license": "Owner-authorized generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "6756cb3cc14b1961932955543e6ec83b03ebd593c55dfcb166ac4dac9789ffdb"
+    },
+    {
+      "path": "assets/art/earth-link-header.webp",
+      "source": "Project header generated with OpenAI ImageGen for Orbital Relay. Prompt and crop in docs/screens/earth-link.md.",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "81af1afde360134e2cd95abdbe700a8229a524762c92fa55a6a46e24739075cf"
+    },
+    {
+      "path": "assets/art/earth-link-globe.webp",
+      "source": "Transparent render of the Orbital Relay scene. Solar System Scope day, night and cloud maps, Natural Earth relief, original route graphics.",
+      "license": "Composite with Solar System Scope imagery under CC BY 4.0 and public-domain Natural Earth data",
+      "status": "composite",
+      "sha256": "3fdbb6479837253e0f865eb83693abe5acd191b77be575ec3466049ca4e129af"
+    },
+    {
+      "path": "assets/previews/earth-link.webp",
+      "source": "Desktop page capture of earth-link.html. Credits in docs/licensing/earth-link-assets.txt.",
+      "license": "Composite with CC BY 4.0 imagery from Solar System Scope, public-domain Natural Earth terrain and project-generated header art",
+      "status": "composite",
+      "sha256": "8ddba986dd03ed31804eabf700cc838a42f39b0fb34231999e9a20d1a408ff9b"
+    },
+    {
+      "path": "assets/textures/relay-day.jpg",
+      "source": "Solar System Scope. https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg",
+      "license": "CC-BY-4.0",
+      "status": "verified",
+      "upstream": [
+        "relay-day"
+      ],
+      "licenseEvidence": "https://www.solarsystemscope.com/textures/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py",
+      "sha256": "767ee1dc6eb3802699bfccf6f264880f8acd0b80de3191cd24984fe279b07b7c"
+    },
+    {
+      "path": "assets/textures/relay-night.jpg",
+      "source": "Solar System Scope. https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg",
+      "license": "CC-BY-4.0",
+      "status": "verified",
+      "upstream": [
+        "relay-night"
+      ],
+      "licenseEvidence": "https://www.solarsystemscope.com/textures/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py",
+      "sha256": "c16fd1bc096ab91a5c5265c6ff9847c43f489f2e2ee790ccdbcbd03251cf3a5a"
+    },
+    {
+      "path": "assets/textures/relay-clouds.jpg",
+      "source": "Solar System Scope. https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg",
+      "license": "CC-BY-4.0",
+      "status": "verified",
+      "upstream": [
+        "relay-clouds"
+      ],
+      "licenseEvidence": "https://www.solarsystemscope.com/textures/",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "generator": "scripts/prepare_assets.py",
+      "sha256": "fffd7f68d41b37274822150e54a6ef605af1d3ec35624d9f628c3b896bfa42ed"
+    },
+    {
+      "path": "assets/models/aero-aventador.glb",
+      "source": "https://sketchfab.com/3d-models/lamborghini-aventador-888e37a3641d4f7b94bc1a39396e2441",
+      "author": "Arion Digital",
+      "license": "CC-BY-4.0",
+      "status": "verified",
+      "licenseEvidence": "https://sketchfab.com/3d-models/lamborghini-aventador-888e37a3641d4f7b94bc1a39396e2441",
+      "upstreamSha256": "72beab0139dc7212f63d79822a9a6250fb9e77f81ef86f10e010d92e49146367",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "changes": "Centimetres converted to metres, wheel meshes recentered at their axles and body paint given its own material. Original attribution and atlases preserved.",
+      "sha256": "a9b7a1d9f87eb5c29021b147a317ed1ea27f8df12725ca073c90b95f5e18a748",
+      "download": "https://raw.githubusercontent.com/immx2/showcase-01/af546ef179a1b8c2b1d4d00b01454fe6214f0126/public/models/lamborghini.glb"
+    },
+    {
+      "path": "assets/environments/studio-small-09.hdr",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr",
+      "author": "Sergej Majboroda / Poly Haven",
+      "license": "CC0-1.0",
+      "status": "verified",
+      "licenseEvidence": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "sha256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45"
+    },
+    {
+      "path": "assets/fonts/barlow-condensed-extrabold-italic.ttf",
+      "source": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/BarlowCondensed-ExtraBoldItalic.ttf",
+      "author": "The Barlow Project Authors",
+      "license": "OFL-1.1",
+      "status": "verified",
+      "licenseEvidence": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt",
+      "commercialUse": true,
+      "redistribution": true,
+      "modification": true,
+      "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9"
+    },
+    {
+      "path": "assets/art/aero-racer.webp",
+      "source": "Original racing-pilot vinyl illustration generated with OpenAI ImageGen. Full prompt in docs/screens/aero-lab.md. Converted from RGBA to transparent WebP.",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "7e08d6a053200fdd8975f34928e99db74d32c697b79c7dddd77305d5c25f18ca"
+    },
+    {
+      "path": "assets/art/aero-studio.webp",
+      "source": "Clean capture of the AERO / LAB WebGL scene showing the Lamborghini Aventador with Studio Small 09 and studio light cards. Credits in docs/licensing/aero-lab-assets.txt.",
+      "license": "Composite with CC BY 4.0 model, CC0 lighting and original studio design",
+      "status": "composite",
+      "sha256": "afaf43e317d1cfd0ed0a87be35cb463a154d8bd7e6a0a2960b1d6aa28277ec56"
+    },
+    {
+      "path": "assets/previews/aero-lab.webp",
+      "source": "Desktop capture of aero-lab.html. Model and asset credits in docs/licensing/aero-lab-assets.txt.",
+      "license": "Composite with CC BY 4.0 model, CC0 lighting, OFL font and project-generated art",
+      "status": "composite",
+      "sha256": "7da306ecd321ae5b6b1ab3aeb62573d82791bc9b8a51b98da4100db42fbce52b"
+    },
+    {
+      "path": "assets/art/civic-river.webp",
+      "source": "Original blue-hour river panorama generated with OpenAI ImageGen for Civic Pulse, exported as 1536 x 1024 WebP. Prompt in docs/screens/civic-pulse.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "93a3412a07aa86082cb78e6d550d65491f749faf371d536cbabf87c6f54dea16"
+    },
+    {
+      "path": "assets/art/civic-fascia.webp",
+      "source": "Original titanium header fascia generated with OpenAI ImageGen for Civic Pulse. Cropped to 2172 x 194, with a registered emissive layer in the second atlas row. Prompt in docs/screens/civic-pulse.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "49a94978572cb32d99fbb44e76a7913acc16938fdf9cc7f417f003901607afcf"
+    },
+    {
+      "path": "assets/art/civic-bezel.webp",
+      "source": "Original chamfered municipal instrument bezel generated with OpenAI ImageGen for Civic Pulse. Two 724 x 543 atlas rows contain the nine-slice frame and its extracted luminous gasket. Prompt in docs/screens/civic-pulse.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "2bf11510944c6edd6c2f2a718bba5c8a73d6139071037a2c97de791d65585a9d"
+    },
+    {
+      "path": "assets/previews/civic-pulse.webp",
+      "source": "Actual 1920 x 1080 capture of the Civic Pulse dashboard with the procedural canopy and generated river, fascia and panel bezels.",
+      "author": "VIZ / LAB contributors",
+      "license": "Composite of MIT scene code and project-generated artwork",
+      "status": "composite",
+      "sha256": "20144633dfb356633c386ed3e39fda287a9fbeb751e06cfb20476976b0e43083"
+    },
+    {
+      "path": "assets/art/verdant-veins.webp",
+      "source": "Original transmitted-light atlas of a lobed terminal leaf and an ovate lateral leaflet, generated from botanical reference cues and registered to curved leaf surfaces. Original OpenAI ImageGen artwork. See docs/screens/verdant-lab.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "89f7b66e91ba51dad2588c8f8d581e9d89a406a5384e306c6ecb617a1185374d"
+    },
+    {
+      "path": "assets/art/verdant-leaf.webp",
+      "source": "Single tomato leaflet albedo and venation map photographed in botanical plate style. Original OpenAI ImageGen artwork. See docs/screens/verdant-lab.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "c854b2ffab9cc53e3273876736e0f6dbefdbec73c4cd30ffaeac76e64af16192"
+    },
+    {
+      "path": "assets/art/verdant-cameras.webp",
+      "source": "Three generated inspection stills with an aisle, ripening truss and propagation benches. Original OpenAI ImageGen artwork. See docs/screens/verdant-lab.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "09c8ebacaba57cdf85f485639b9d268b15c878e865cdb8610009ff78dc531951"
+    },
+    {
+      "path": "assets/art/verdant-glasshouse.webp",
+      "source": "Glasshouse at dusk with quiet central aisle for the daylight model view. Original OpenAI ImageGen artwork. See docs/screens/verdant-lab.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "06c944136aad80bec0ff41a673c550b514b670a7f76e84ba564471594a9d325b"
+    },
+    {
+      "path": "assets/art/verdant-fascia.webp",
+      "source": "Deep-blue titanium greenhouse optical-instrument fascia with an extracted emissive atlas row. Original OpenAI ImageGen artwork. See docs/screens/verdant-lab.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "4db39cbec1e10bc5156cf8bb7fd0fa3736975a6098893ee302c225fedf8f9046"
+    },
+    {
+      "path": "assets/art/verdant-bezel.webp",
+      "source": "Nine-slice cool-steel instrument bezel with cyan light channels with a matching emissive atlas row. Original OpenAI ImageGen artwork. See docs/screens/verdant-lab.md.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "4ebc19c21cafc6a19266e542093cc9417229adc1d36052e30d9c95d7242d58cb"
+    },
+    {
+      "path": "assets/previews/verdant-lab.webp",
+      "source": "Actual 1920 x 1080 WebGL capture of Verdant Observatory in vein imaging mode.",
+      "author": "VIZ / LAB contributors",
+      "license": "Composite of MIT scene code and project-generated artwork",
+      "status": "composite",
+      "sha256": "7734c14c50def4da30b9c270b037c8e6d119cf9237433e392983ee88b90b4b61"
+    },
+    {
+      "path": "assets/art/chili-substrate.webp",
+      "source": "1651 × 953 dashboard chrome and floor regenerated from the project-generated chili reference, with interface content removed for live rendering.",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "5da6b24798a4d8eee3672b2031b3092aa364b3e1e2b7c42d277b39852f5e1cd8",
+      "author": "VIZ / LAB contributors"
+    },
+    {
+      "path": "assets/art/chili-nav-active.webp",
+      "source": "114 × 34 alpha crop of the project-generated chili reference's active tab, with the label removed.",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "ce8e56f2b5948cc4bcd1fd0c6ff2b19dfa61c3e465fcf0d2e9897bc374dd34e6",
+      "author": "VIZ / LAB contributors"
+    },
+    {
+      "path": "assets/art/chili-camera.webp",
+      "source": "470 × 208 camera strip cropped from the project-generated chili reference, with the caption removed.",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "1e72601e5568a2b8105181e84b520bd8cf98c77f6f3bc08f3d520b51dcbf8ff3",
+      "author": "VIZ / LAB contributors"
+    },
+    {
+      "path": "assets/art/chili-leaf-veins.webp",
+      "source": "Original ImageGen artwork, 512 × 1024 grayscale pepper leaf venation texture for the Three.js leaf shader.",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "8863724a9fdf0623019b2e75ea00b2b462ee9cd071819c03ce0221eb8aa75930",
+      "author": "VIZ / LAB contributors"
+    },
+    {
+      "path": "assets/previews/chili-monitor.webp",
+      "source": "Browser capture of the chili monitor at its 1651 × 953 reference size with the ImageGen leaf texture and highlight bloom active.",
+      "license": "Composite of MIT scene code and project-generated artwork",
+      "status": "composite",
+      "sha256": "56c97514add0b54ad2ce1b779a56e7573e482e3ef5bc7a8241290d5a33d652d9",
+      "author": "VIZ / LAB contributors"
+    },
+    {
+      "path": "assets/models/wangshu-station.glb.gz",
+      "source": "Owner-supplied wangshu-three station.glb with its original Blender train animation, meshopt geometry and embedded scene media. The original lunar photo was removed and replaced with a procedural albedo.",
+      "author": "Wangshu Station project owner",
+      "license": "Owner-authorized adaptation and publication in the gallery; see docs/licensing/wangshu-station-assets.txt",
+      "status": "original",
+      "sha256": "46206c8c1079c631af45463ea6fd6d94b6e5a1bedee8a0ad11fb283a4c8b443a"
+    },
+    {
+      "path": "assets/environments/wangshu-midnight.jpg",
+      "source": "Midnight equirectangular environment supplied with the Wangshu Station scene.",
+      "author": "Wangshu Station project owner",
+      "license": "Owner-authorized adaptation and publication in the gallery; see docs/licensing/wangshu-station-assets.txt",
+      "status": "original",
+      "sha256": "4991e97d746c1f991c3352f13c0b68392e418fd40995266ddcfcc75b8859be22"
+    },
+    {
+      "path": "assets/audio/wangshu-arrival.m4a",
+      "source": "Original synthesized stereo arrival soundtrack supplied with the wangshu-three project.",
+      "author": "Wangshu Station project owner",
+      "license": "Owner-authorized adaptation and publication in the gallery; see docs/licensing/wangshu-station-assets.txt",
+      "status": "original",
+      "sha256": "718f5623d495b3d741f9f780753e4510193f28700b26e25af75f0eade2153062"
+    },
+    {
+      "path": "assets/art/wangshu-fascia.webp",
+      "source": "Transparent titanium-and-glass station fascia generated with OpenAI ImageGen for this dashboard, cropped to the rail-light fascia and encoded as RGBA WebP.",
+      "author": "VIZ / LAB contributors",
+      "license": "Project-generated art, separate from the code-only MIT grant",
+      "status": "generated",
+      "sha256": "8cd7cf8c6c42d343280f4859b49d160e4b091c5b1b4072b8b6b8304a9cce4614"
+    },
+    {
+      "path": "assets/art/wangshu-platform.webp",
+      "source": "1600 × 900 real-time WebGL station capture at 6.6 seconds, with instruments hidden, used during loading and when WebGL is unavailable.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of owner-authorized scene and gallery interface; see docs/licensing/wangshu-station-assets.txt",
+      "status": "composite",
+      "sha256": "c4fea613b617a755ce00a4998bfb701378bf59fe4e4a85f30123c2d29db013f8"
+    },
+    {
+      "path": "assets/previews/wangshu-station.webp",
+      "source": "1440 × 810 gallery thumbnail from a real 1600 × 900 browser capture at 15.55 seconds, showing the generated header and holographic train.",
+      "author": "VIZ / LAB contributors",
+      "license": "Capture of owner-authorized scene and gallery interface; see docs/licensing/wangshu-station-assets.txt",
+      "status": "composite",
+      "sha256": "3d34b571fbd99949a36b4704d8f2962d1c0197121d7ceefbb6eb8bef1971ed4c"
+    }
+  ]
+}

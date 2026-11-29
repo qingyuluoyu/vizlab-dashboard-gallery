@@ -1,0 +1,36 @@
+{
+  "capturedOn": "2026-11-29",
+  "assetInventorySha256": "4ab40be3193cf0c787e78b7f18816147f43380d88d6b10f6228de724096cf89c",
+  "notes": "Home and the thirteen scene previews were refreshed on 2026-11-29 using the Chinese UI and the light dashboard palette. The 13-screen Home gallery and Wangshu Station preview were captured on 2026-11-28. The Wangshu preview shows the image-generated rail-light fascia, aligned instrument columns and four camera navigation buttons at 15.55 seconds. Verdant Observatory and the eleven-screen Home gallery were recorded on 2026-11-27. The vegetable-production recording shows the 70-leaflet specimen in vein imaging and daylight modes and the three warehouse types updating on a greenhouse change. Civic Pulse was recorded on 2026-11-26. The 11-second civic GIF shows the generated metal fascia and panel artwork with source-aligned glows, a district and service selection, a camera orbit and an individual work order. Home and the current AERO / LAB captures show the CC BY 4.0 Lamborghini Aventador by Arion Digital. The 19.58-second GIF was recorded from the interactive page on 2026-11-25 and includes an animated paint reveal, silver crosswind ribbons, an interactive orbit through the multicolour tunnel, successive pairs of detached radar dashes disappearing against traffic and guardrails and traffic-dependent routes in three scenarios. The earlier AERO WebP recording features Khronos Car Concept. Orbital Relay was captured on 2026-11-24 with a fixed camera. Its day and night captures share one view and signal phase. The Astra previews date to 2026-10-21. Earlier recordings retain their original capture dates.",
+  "files": {
+    "home-preview.png": "49f2adee9a1b8d24e8743171addaab0e4019d3b2af79c6ad6647ba7de666fc4b",
+    "home-mobile-preview.png": "fcc3eb19e26395ec70ca2962ad0f09fb8d90d9fa30101013ab94a1cd14939cc3",
+    "factory-demo.gif": "e6082d03653ee2fbf0a4bf678c1d35b3f2e39e49a216fcbec0da983267319c2a",
+    "population-demo.gif": "9f8769a8d5dc1f14f6d1a05e49e7d98abd91f26002d5ecdc637c17e7caf1efa5",
+    "inspection-demo.gif": "fc4b57b20db66b6c2d956fa15f9c44821b6ea28c048319737c3730ecfdef3762",
+    "earth-link-lighting.webp": "56b185b7e094d06d30ec06a79bea7eda4b19bd4a01ea0d0f5f4dd08aaee6564d",
+    "earth-link-trails.webp": "8a894082807975e392c49e0d941d23d52db5cc015685c36bd5bfe270e23cbd4b",
+    "aero-lab-demo.webp": "8e2f95b45406423eef135f05c81513ad4caa3076bd121abb7aa5d6a427640728",
+    "aero-lab-states.webp": "bf367c0af5b9aae99ecc93bdc7403837c57ad2a90e0f9f1e97aba727672e2047",
+    "aero-lab-livery.webp": "f879fba86b7d8c52c9aeb5405959ed3fccd69b102cc3bc1feddcfbfb66054931",
+    "aero-lab-demo.gif": "e11ce35e306d2cfc3ef636ae345ecb32f5c4e708ba9f4f81acfb8cd261a86233",
+    "civic-pulse-demo.gif": "e882de03b20d9fb2f2b0d4535fef692fab608520a2909e7ea1ed9cdd7620f488",
+    "verdant-lab-demo.gif": "04b1d361642a34e6ba8b68f10cadbfa534b54612c4b6464a6710a56f0d90c114",
+    "verdant-leaf-study.webp": "d469c6e753c87c3df6be181989571b0ce2a45b190a2ad174d11e546b5efe6529"
+  },
+  "previewFiles": {
+    "assets/previews/wind.webp": "18b17c3baff16cfc07532d826e506752283d0adb649ffa2ec8ba1631c03a1bb2",
+    "assets/previews/factory.webp": "b8cc89c14fe49e05bfbb862ec439d8b26baa431eb604deabfbb059c2e0885ac2",
+    "assets/previews/population.webp": "671add2fcaae373c97dc184a29b13013d157cc6d38b548fe912d42187b2f9339",
+    "assets/previews/inspection.webp": "4949ed79f99a3c8a67f83f8c01f96c70c5846923e28d0e79b196326fdb52237a",
+    "assets/previews/agriculture.webp": "484722064dca5ee134ca2c568f7b15013f92a30aa5ef427f39624c9208df1d8f",
+    "assets/previews/industry.webp": "a1eae50232216666c6e9a41cc89099b2727c8c87983fce484daf4e5f50875eda",
+    "assets/previews/park.webp": "54483863b6dee284dff730116d13da090c35b7d19638169c5322be23c7151647",
+    "assets/previews/earth-link.webp": "8ddba986dd03ed31804eabf700cc838a42f39b0fb34231999e9a20d1a408ff9b",
+    "assets/previews/aero-lab.webp": "7da306ecd321ae5b6b1ab3aeb62573d82791bc9b8a51b98da4100db42fbce52b",
+    "assets/previews/civic-pulse.webp": "20144633dfb356633c386ed3e39fda287a9fbeb751e06cfb20476976b0e43083",
+    "assets/previews/verdant-lab.webp": "7734c14c50def4da30b9c270b037c8e6d119cf9237433e392983ee88b90b4b61",
+    "assets/previews/chili-monitor.webp": "56c97514add0b54ad2ce1b779a56e7573e482e3ef5bc7a8241290d5a33d652d9",
+    "assets/previews/wangshu-station.webp": "3d34b571fbd99949a36b4704d8f2962d1c0197121d7ceefbb6eb8bef1971ed4c"
+  }
+}

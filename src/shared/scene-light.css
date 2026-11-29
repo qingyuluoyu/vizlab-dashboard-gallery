@@ -1,0 +1,413 @@
+/* SPDX-License-Identifier: MIT */
+html[data-scene] {
+  color-scheme: light;
+  --scene-base: #edf3f4;
+  --scene-surface: #fbfdfe;
+  --scene-soft: #e8eff3;
+  --scene-ink: #142e40;
+  --scene-muted: #486477;
+  --scene-line: #b9cbd4;
+  --scene-accent: #17617d;
+  background: var(--scene-base);
+  color: var(--scene-ink);
+}
+
+html[data-scene] body {
+  background: var(--scene-base);
+  color: var(--scene-ink);
+}
+
+/* Landscape stages keep their rendering surfaces. Surrounding instruments use a light palette. */
+html[data-scene] :is(#wind-screen, .dashboard-frame, #population-screen, #screen, #chili-screen) {
+  background: radial-gradient(ellipse at 47% 30%, #fff, var(--scene-base) 73%);
+  box-shadow: none;
+}
+html[data-scene='factory'] #factory-screen:not([data-theme='night']) {
+  background: linear-gradient(#fcfeff, #dbe8ef);
+  color: var(--scene-ink);
+}
+html[data-scene='factory'] #factory-screen[data-theme='night'] {
+  color: #deedf7;
+}
+
+html[data-scene]
+  :is(
+    .wind-left,
+    .wind-right,
+    .p-panel,
+    .province-card,
+    .panel-content,
+    .kpi,
+    .ob-panel,
+    .ob-metric,
+    .panel,
+    .instrument,
+    .glass,
+    .archive-bar,
+    .chili-left > section,
+    .chili-right > section,
+    .wind-modal-backdrop section,
+    .p-dialog,
+    .modal,
+    .work-dialog,
+    .ob-dialog
+  ),
+html[data-scene='factory']
+  #factory-screen:not([data-theme='night'])
+  :is(.panel-surface, .order-panel, .factory-dialog) {
+  background: var(--scene-surface);
+  color: var(--scene-ink);
+  border-color: var(--scene-line);
+  box-shadow:
+    inset 0 0 0 1px #c6d8df,
+    0 7px 18px #17384d12;
+}
+
+html[data-scene]
+  :is(
+    .wind-left,
+    .wind-right,
+    .panel,
+    .kpi,
+    .p-panel,
+    .instrument,
+    .glass,
+    .chili-left,
+    .chili-right
+  )
+  :is(h2, h3, strong, b, dt, dd, figcaption, label, small, p, span, select),
+html[data-scene='factory']
+  #factory-screen:not([data-theme='night'])
+  :is(.panel-surface, .order-panel, .factory-dialog)
+  :is(strong, b, h2, h3, p, span, td, th) {
+  color: var(--scene-ink);
+  text-shadow: none;
+}
+
+html[data-scene]
+  :is(.wind-left, .wind-right, .p-panel, .panel, .instrument, .glass, .chili-left, .chili-right)
+  :is(.chart-legend, .region-legend, .panel-note, .caption, .micro, small) {
+  color: var(--scene-muted);
+}
+
+html[data-scene]
+  :is(.wind-left, .wind-right, .p-panel, .panel, .instrument, .glass, .chili-left, .chili-right)
+  svg
+  text,
+html[data-scene='factory'] #factory-screen:not([data-theme='night']) .panel-surface svg text {
+  fill: var(--scene-muted);
+  text-shadow: none;
+}
+
+html[data-scene]
+  :is(
+    .top-brand,
+    .wind-header,
+    .header[data-finish],
+    .population-header,
+    .mast[data-finish],
+    .chili-header,
+    .telemetry:not(.glass),
+    .districts,
+    .mini-readings
+  ),
+html[data-scene='inspection'] .header,
+html[data-scene='factory'] #factory-screen:not([data-theme='night']) .factory-header {
+  background: linear-gradient(110deg, #f7fbfd, #e7eff2 76%, #f7fbfd);
+  border-color: var(--scene-line);
+  color: var(--scene-ink);
+}
+
+html[data-scene]
+  :is(.wind-header, .population-header, .chili-header, .mast[data-finish], .kpi)
+  :is(h1, h2, em, p, b, strong, a, time),
+html[data-scene='inspection'] .header :is(h1, strong, span, a),
+html[data-scene='factory']
+  #factory-screen:not([data-theme='night'])
+  :is(.screen-title, .factory-home-link, .section-heading h2, .equipment-heading h2) {
+  color: var(--scene-ink);
+  text-shadow: none;
+}
+
+html[data-scene] :is(.population-header-art, .frame-line, .frame-corners) {
+  opacity: 0.25;
+}
+
+html[data-scene='wind'] :is(.metric, .metric-data, .identity-block, .turbine-card, .parameters) {
+  background: var(--scene-soft);
+  border-color: var(--scene-line);
+}
+html[data-scene='wind'] :is(.wind-center, .model-toolbar button, .unit-selector select) {
+  background-color: #0d2233;
+  color: #e3f4ff;
+}
+html[data-scene='wind'] .dial {
+  background-color: var(--scene-soft);
+  background-image: none;
+}
+html[data-scene='wind'] :disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+html[data-scene='wind'] :is(.wind-center, .wind-center b, .wind-center span) {
+  color: #d9efff;
+}
+
+html[data-scene='inspection'] :is(.panel-head, .event-row, .fleet-grid button, .menu-dropdown) {
+  background: var(--scene-soft);
+  color: var(--scene-ink);
+  border-color: var(--scene-line);
+}
+html[data-scene='inspection'] :is(.map-tip, .map-detail, .tooltip) {
+  color: #d5efff;
+}
+html[data-scene='population'] #earth-stage {
+  background: radial-gradient(
+    ellipse at 71% 65%,
+    #173448,
+    #081a2a 35%,
+    #07131f 59%,
+    transparent 78%
+  );
+}
+html[data-scene='population'] :is(.header-marks button, .header-date, .header-date span) {
+  color: var(--scene-accent);
+}
+html[data-scene='population'] :is(.population-title, .header-date strong, .header-marks a) {
+  color: var(--scene-ink);
+  text-shadow: none;
+}
+html[data-scene='factory']
+  #factory-screen:not([data-theme='night'])
+  :is(
+    .factory-kpis strong,
+    .factory-kpis small,
+    .factory-kpis span,
+    .order-title,
+    .shift-total label
+  ) {
+  color: var(--scene-ink);
+  text-shadow: none;
+}
+
+html[data-scene='earth-link'] {
+  --ink: var(--scene-ink);
+  --muted: var(--scene-muted);
+  --line: var(--scene-line);
+  --aqua: #17777b;
+  --copper: #a45b36;
+}
+html[data-scene='earth-link'] :is(.masthead, .orbit-stage, .locator-map) {
+  --ink: #eaf1f3;
+  --muted: #a0b1ba;
+  --aqua: #9ce5e0;
+  --copper: #f2b183;
+  color: var(--ink);
+}
+html[data-scene='earth-link'] .orbit-stage {
+  background: #0d1e29;
+}
+html[data-scene='earth-link'] .telemetry :is(h2, b, .metric-icon) {
+  color: var(--scene-ink);
+}
+
+html[data-scene]:is([data-scene='agriculture'], [data-scene='industry'], [data-scene='park']) {
+  --bg: var(--scene-base);
+  --panel: var(--scene-surface);
+  --text: var(--scene-ink);
+  --muted: var(--scene-muted);
+  --dim: var(--scene-muted);
+  --line: var(--scene-line);
+  --accent: #436d3d;
+  --secondary: #2f7664;
+}
+html[data-scene='industry'] {
+  --accent: #85542c;
+}
+html[data-scene='park'] {
+  --accent: #5d519e;
+}
+html[data-scene] .ob-metric-value strong {
+  color: var(--scene-ink);
+}
+html[data-scene] .ob-header {
+  --text: #f2f8fb;
+  --muted: #b9cfd6;
+  --accent: #a9e0d7;
+  --bg: #132c38;
+  background-color: var(--bg);
+  color: var(--text);
+}
+html[data-scene] .ob-stage {
+  --panel: #182e3b;
+  --bg: #10232f;
+  --text: #edf7fc;
+  --muted: #b1cdd9;
+  --accent: #9ed9d4;
+  color: var(--text);
+}
+
+html[data-scene='aero-lab'] {
+  --ink: var(--scene-ink);
+  --sub: var(--scene-muted);
+  --edge: var(--scene-line);
+  --signal: #537419;
+}
+html[data-scene='aero-lab'] .chamber {
+  --ink: #edf0ec;
+  --sub: #acb4b3;
+  --signal: #dff773;
+  color: var(--ink);
+}
+html[data-scene='aero-lab'] :is(.mast, .paint-readout, .bench-status, .results-panel) {
+  background: var(--scene-surface);
+  color: var(--scene-ink);
+}
+
+html[data-scene='civic-pulse'] {
+  --ink: var(--scene-ink);
+  --muted: var(--scene-muted);
+  --dim: var(--scene-muted);
+  --edge: var(--scene-line);
+  --teal: #187d70;
+  --aqua: #17617d;
+  --gold: #996126;
+}
+html[data-scene='civic-pulse'] :is(.mast, .hero) {
+  --ink: #e5f2f3;
+  --muted: #aec8d0;
+  --teal: #76ead7;
+  --aqua: #68d9eb;
+  color: var(--ink);
+}
+html[data-scene='civic-pulse'] .hero :is(h2, strong, p, span, small) {
+  color: var(--ink);
+}
+html[data-scene='civic-pulse'] .metrics article {
+  background: var(--scene-surface);
+  border-color: var(--scene-line);
+  color: var(--scene-ink);
+}
+html[data-scene='civic-pulse'] .metrics :is(h2, strong, small, b) {
+  color: var(--scene-ink);
+}
+
+html[data-scene='verdant-lab'] {
+  --paper: var(--scene-ink);
+  --muted: var(--scene-muted);
+  --cyan: #197684;
+  --amber: #966025;
+  --line: var(--scene-line);
+}
+html[data-scene='verdant-lab'] .specimen {
+  --paper: #e1eff5;
+  --muted: #adc6d0;
+  --cyan: #7ce1eb;
+  --amber: #e5ad6e;
+  color: var(--paper);
+}
+html[data-scene='verdant-lab'] .mast[data-finish] :is(h1, p, strong, b, small, a) {
+  color: #e5f3f8;
+  text-shadow: 0 1px 6px #03151d;
+}
+html[data-scene='verdant-lab'] .plot-field select {
+  color: var(--scene-ink);
+  background: var(--scene-soft);
+  border-color: var(--scene-line);
+}
+html[data-scene='verdant-lab'] .archive-bar a {
+  color: var(--scene-accent);
+}
+
+html[data-scene='chili-monitor']
+  :is(.chili-water-tile, .chili-filters select, .chili-header nav button) {
+  background: var(--scene-soft);
+  color: var(--scene-ink);
+  border-color: var(--scene-line);
+}
+html[data-scene='chili-monitor'] .chili-stage {
+  background: radial-gradient(ellipse, #21485a, #081c2a 75%);
+  color: #e5f8ff;
+}
+
+html[data-scene='wangshu-station'] .glass {
+  --teal: #1c7776;
+  --amber: #88592e;
+  --muted: var(--scene-muted);
+  --line: var(--scene-line);
+  --accent: var(--teal);
+}
+html[data-scene='wangshu-station'] .glass:is(.braking, .scan-panel) {
+  --accent: var(--amber);
+}
+html[data-scene='wangshu-station']
+  :is(.station-actions, .shot-nav, .render-status, .mobile-summary) {
+  color: #e5efef;
+}
+
+.scene-viewport,
+.scene-extent {
+  display: contents;
+}
+.scene-view-controls[hidden],
+.scene-view-controls [hidden] {
+  display: none;
+}
+
+@media (max-width: 740px) and (orientation: portrait) {
+  .scene-view-controls {
+    position: fixed;
+    z-index: 150;
+    inset: 0 0 auto;
+    padding: 8px 12px;
+    color: var(--scene-ink);
+    background: var(--scene-surface);
+    border-bottom: 1px solid var(--scene-line);
+    font:
+      13px/1.35 system-ui,
+      sans-serif;
+  }
+  .scene-view-controls div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .scene-view-controls a,
+  .scene-view-controls button {
+    color: var(--scene-accent);
+    font: inherit;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .scene-view-controls button {
+    padding: 4px 12px;
+    border: 1px solid var(--scene-line);
+    background: var(--scene-soft);
+    border-radius: 5px;
+  }
+  .scene-pan-controls {
+    margin-top: 5px;
+  }
+  .scene-viewport.scene-viewport-compact {
+    display: block;
+    position: fixed;
+    inset: 84px 0 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .scene-viewport-compact .scene-extent {
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+  .scene-view-controls:has(.scene-pan-controls[hidden]) ~ * .scene-viewport-compact,
+  .scene-view-controls:has(.scene-pan-controls[hidden]) ~ .scene-viewport-compact {
+    top: 49px;
+  }
+  html[data-scene] :is(.orientation-note, .portrait-hint, .mobile-hint) {
+    display: none;
+  }
+}

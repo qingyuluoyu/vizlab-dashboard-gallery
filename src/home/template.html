@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="可交互可视化大屏作品集。实时三维数字孪生与数据可视化作品展厅。"
+    />
+    <title>可视化大屏展厅</title>
+    <style>
+      /*__HOME_CSS__*/
+    </style>
+  </head>
+  <body id="top">
+    <div class="page-shell">
+      <header class="gallery-header">
+        <a href="home.html" class="wordmark" aria-label="可视化大屏展厅首页"
+          ><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>可视化实验室</a
+        >
+        <nav>
+          <a
+            href="https://github.com/qingyuluoyu/vizlab-dashboard-gallery"
+            target="_blank"
+            rel="noopener"
+            >查看源码
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10" /></svg
+          ></a>
+        </nav>
+      </header>
+      <main>
+        <section id="collection" class="collection">
+          <div class="collection-heading">
+            <div>
+              <h1>可视化大屏展厅</h1>
+              <p id="gallery-instructions">选择一个场景，或在卡片中实时预览。</p>
+            </div>
+            <form class="scene-picker" id="scene-picker">
+              <label for="scene-select">选择场景</label>
+              <select id="scene-select" required>
+                <option value="" disabled selected>请选择场景</option>
+                <!--__SCENE_OPTIONS__-->
+              </select>
+              <button type="submit">打开场景</button>
+            </form>
+          </div>
+          <div class="collection-toolbar">
+            <div class="filters" role="group" aria-label="按类型筛选"><!--__FILTERS__--></div>
+            <span class="collection-count" id="collection-count" role="status"
+              ><!--__SCREEN_COUNT_TEXT__-->
+              个场景</span
+            >
+          </div>
+          <div class="screen-grid">
+            <!--__SCREEN_CARDS__-->
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>场景数据与设备操作均为模拟演示</span>
+        <a href="#top" aria-label="回到顶部">回到顶部 ↑</a>
+      </footer>
+    </div>
+    <script>
+      /*__HOME_JS__*/
+    </script>
+  </body>
+</html>
