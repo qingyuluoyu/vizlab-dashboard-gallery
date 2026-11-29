@@ -208,6 +208,7 @@ class Builder:
         self.out = Path(out)
         self.mode = mode
         self.out.mkdir(parents=True, exist_ok=True)
+        self.brand_logo = self.image("assets/art/guanlan-logo.png")
 
     def resource(self, data, stem, extension, mime=None):
         if self.mode == "standalone":
@@ -252,11 +253,12 @@ class Builder:
             + "\n\n".join((ROOT / path).read_text() for path in notice_paths)
             + "\n-->\n"
         )
-        content = (
-            content.replace("</head>", notice + "</head>", 1)
-            if "</head>" in content
-            else content + notice
-        )
+        if "</head>" in content:
+            content = re.sub(r'<link\b(?=[^>]*\brel="icon")[^>]*>\s*', "", content)
+            icon = f'<link rel="icon" type="image/png" href="{self.brand_logo}">\n'
+            content = content.replace("</head>", icon + notice + "</head>", 1)
+        else:
+            content += notice
         if self.mode == "web":
 
             def script(match):
@@ -520,6 +522,7 @@ class Builder:
         )
         content = (
             content.replace("<!--__SCREEN_CARDS__-->", "\n".join(cards))
+            .replace("/*__BRAND_LOGO__*/", self.brand_logo)
             .replace("<!--__SCENE_OPTIONS__-->", "\n".join(options))
             .replace("<!--__FILTERS__-->", filters)
             .replace("<!--__SCREEN_COUNT_TEXT__-->", str(len(entries)))

@@ -191,6 +191,53 @@ test('drive modes preserve studio settings and use the radar planner on the road
   expect(errors).toEqual([]);
 });
 
+test('the stock car downloads while the HDR studio is still loading', async ({ page }) => {
+  let resumeStudio;
+  const releaseStudio = new Promise((resolve) => (resumeStudio = resolve));
+  await page.route('**/studio-small-09.*.hdr', async (route) => {
+    await releaseStudio;
+    await route.continue();
+  });
+  try {
+    await Promise.all([
+      page.waitForRequest(/aero-aventador\.[a-f\d]+\.glb$/, { timeout: 10000 }),
+      page.goto('/aero-lab.html', { waitUntil: 'domcontentloaded' }),
+    ]);
+    await expect(page.locator('#stage')).toHaveAttribute('data-renderer', 'loading');
+  } finally {
+    resumeStudio();
+  }
+  await expect(page.locator('#stage')).toHaveAttribute('data-renderer', 'webgl2', {
+    timeout: 45000,
+  });
+});
+
+test('a stalled studio switches to the poster and keeps the speed chart usable', async ({
+  page,
+}) => {
+  await page.clock.install();
+  let resumeStudio;
+  const releaseStudio = new Promise((resolve) => (resumeStudio = resolve));
+  await page.route('**/studio-small-09.*.hdr', async (route) => {
+    await releaseStudio;
+    await route.continue().catch(() => {});
+  });
+  try {
+    await Promise.all([
+      page.waitForRequest(/studio-small-09\.[a-f\d]+\.hdr$/),
+      page.goto('/aero-lab.html', { waitUntil: 'domcontentloaded' }),
+    ]);
+    await page.clock.fastForward(41000);
+    await expect(page.locator('#stage')).toHaveAttribute('data-renderer', 'fallback');
+    await expect(page.locator('#message')).toContainText('三维影棚资源加载超时');
+    await expect(page.locator('#poster')).toBeVisible();
+    await page.locator('#speed').fill('220');
+    await expect(page.locator('#speed-value')).toHaveText('220 km/h');
+  } finally {
+    resumeStudio();
+  }
+});
+
 test('a static studio keeps aerodynamic estimates available without WebGL', async ({ page }) => {
   await page.addInitScript(() => {
     const ctx = HTMLCanvasElement.prototype.getContext;

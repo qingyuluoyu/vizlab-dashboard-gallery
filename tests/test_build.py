@@ -58,6 +58,26 @@ class RegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
             Builder(temp, "web").finish("bad.html", "/*__MISSING__*/")
 
+    def test_gallery_brand_is_shared_by_home_and_scene_icons(self):
+        for mode, prefix in [
+            ("web", "_assets/guanlan-logo."),
+            ("standalone", "data:image/png;base64,"),
+        ]:
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
+                builder = Builder(temp, mode)
+                builder.home([load_registry()[0]])
+                builder.finish(
+                    "scene.html", '<head><link rel="icon" href="legacy.svg" /></head>'
+                )
+                home = (Path(temp) / "home.html").read_text(encoding="utf-8")
+                scene = (Path(temp) / "scene.html").read_text(encoding="utf-8")
+                self.assertIn("观澜 · 可视化大屏展厅", home)
+                icon = f'<link rel="icon" type="image/png" href="{prefix}'
+                self.assertIn(icon, home)
+                self.assertIn(icon, scene)
+                self.assertEqual(scene.count('rel="icon"'), 1)
+                self.assertIn(f'<img class="brand-symbol" src="{prefix}', home)
+
     def test_external_scripts_share_content_hash_and_keep_order(self):
         with tempfile.TemporaryDirectory() as temp:
             b = Builder(temp, "web")

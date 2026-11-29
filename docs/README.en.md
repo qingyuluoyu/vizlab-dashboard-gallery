@@ -1,4 +1,4 @@
-# VIZ / LAB — Interactive Dashboard Gallery
+# 观澜 · Interactive Dashboard Gallery
 
 [Live gallery](https://qingyuluoyu.github.io/vizlab-dashboard-gallery/home.html) · [中文](../README.md) · [Contributing](../CONTRIBUTING.md)
 

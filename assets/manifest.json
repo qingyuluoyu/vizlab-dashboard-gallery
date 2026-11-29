@@ -9,6 +9,13 @@
       "sha256": "f49a0b2b32c69dd7f445f0638f2bb20e36955497924a4ecf0fb7df45de75f74b"
     },
     {
+      "path": "assets/art/guanlan-logo.png",
+      "source": "ImageGen; docs/assets.md",
+      "license": "Generated asset; separate from code MIT",
+      "status": "generated",
+      "sha256": "b6468366191f56393d25b02f8ab518ef9a556fa8ce0c7cd2d8ee083262d565d4"
+    },
+    {
       "path": "assets/art/population-header.png",
       "source": "ImageGen; docs/assets.md",
       "license": "Generated asset; separate from code MIT",

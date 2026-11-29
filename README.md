@@ -1,4 +1,4 @@
-# VIZ / LAB · 可视化大屏展厅
+# 观澜 · 可视化大屏展厅
 
 [![CI](https://github.com/qingyuluoyu/vizlab-dashboard-gallery/actions/workflows/ci.yml/badge.svg)](https://github.com/qingyuluoyu/vizlab-dashboard-gallery/actions/workflows/ci.yml) [![Code: MIT](https://img.shields.io/badge/code-MIT-8bd5ca)](LICENSE)
 

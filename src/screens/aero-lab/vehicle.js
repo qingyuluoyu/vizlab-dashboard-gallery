@@ -15,6 +15,7 @@ import { createRoadScene } from './road-scene.js';
 import { lineReflections, reflectLines } from './line-reflections.js';
 
 const directions = { hero: [0.76, 0.24, 0.64], side: [1, 0.15, 0.015], top: [0.015, 1, 0.018] };
+const studioLoadLimit = 40000;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wrap = (a) => T.MathUtils.euclideanModulo(a + Math.PI, 2 * Math.PI) - Math.PI;
 
@@ -225,25 +226,59 @@ export class VehicleStudio {
     this.preset('hero', true);
   }
   async init() {
-    const env = await new HDRLoader().loadAsync(this.host.dataset.studio);
-    if (this.disposed) {
-      env.dispose();
-      return;
+    const manager = new T.LoadingManager();
+    const signal = this.disposables.signal;
+    const abort = () => manager.abort();
+    const pending = new Map();
+    let complete = false;
+    let timer;
+    const receive = (promise, dispose) =>
+      promise.then((asset) => {
+        if (complete || this.disposed) dispose(asset);
+        else pending.set(asset, () => dispose(asset));
+        return asset;
+      });
+    const id = ++this.revision;
+    signal.addEventListener('abort', abort, { once: true });
+    try {
+      const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
+      const [env, livery, gltf] = await Promise.race([
+        Promise.all([
+          receive(new HDRLoader(manager).loadAsync(this.host.dataset.studio), (asset) =>
+            asset.dispose(),
+          ),
+          receive(new T.TextureLoader(manager).loadAsync(this.host.dataset.livery), (asset) =>
+            asset.dispose(),
+          ),
+          receive(loader.loadAsync(this.host.dataset.model), (asset) => release(asset.scene)),
+        ]),
+        new Promise((_, reject) => {
+          timer = setTimeout(
+            () => reject(new DOMException('三维影棚资源加载超时', 'TimeoutError')),
+            studioLoadLimit,
+          );
+        }),
+      ]);
+      if (this.disposed) return;
+      this.env = env;
+      pending.delete(env);
+      env.mapping = T.EquirectangularReflectionMapping;
+      this.lighting = lightingRig(this.renderer, env);
+      this.scene.environment = this.lighting.get('studio');
+      this.scene.environmentRotation.y = 0.32;
+      this.livery = livery;
+      pending.delete(livery);
+      livery.colorSpace = T.SRGBColorSpace;
+      livery.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
+      pending.delete(gltf);
+      this.mountVehicle(gltf, '', id);
+    } finally {
+      complete = true;
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+      manager.abort();
+      for (const dispose of pending.values()) dispose();
     }
-    env.mapping = T.EquirectangularReflectionMapping;
-    this.env = env;
-    this.lighting = lightingRig(this.renderer, env);
-    this.scene.environment = this.lighting.get('studio');
-    this.scene.environmentRotation.y = 0.32;
-    const livery = await new T.TextureLoader().loadAsync(this.host.dataset.livery);
-    if (this.disposed) {
-      livery.dispose();
-      return;
-    }
-    livery.colorSpace = T.SRGBColorSpace;
-    livery.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
-    this.livery = livery;
-    await this.load(this.host.dataset.model, '');
   }
   async load(input, filename) {
     const id = ++this.revision;
@@ -252,6 +287,9 @@ export class VehicleStudio {
       typeof input === 'string'
         ? await loader.loadAsync(input)
         : await loader.parseAsync(input, '');
+    this.mountVehicle(gltf, filename, id);
+  }
+  mountVehicle(gltf, filename, id) {
     if (this.disposed || id !== this.revision) {
       release(gltf.scene);
       return;

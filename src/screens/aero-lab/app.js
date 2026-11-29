@@ -356,8 +356,9 @@ async function initialize() {
     });
     await studio.init();
   } catch (error) {
+    if (controller.signal.aborted || stage.dataset.renderer === 'fallback') return;
     console.warn('Vehicle studio unavailable', error);
-    fallback('三维影棚不可用');
+    fallback(error.name === 'TimeoutError' ? error.message : '三维影棚不可用');
   }
 }
 VizLabRuntime.onDispose(() => {

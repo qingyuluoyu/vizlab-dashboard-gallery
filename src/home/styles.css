@@ -52,30 +52,15 @@ a:focus-visible {
 .wordmark {
   display: flex;
   align-items: center;
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 1px;
-  gap: 8px;
+  letter-spacing: 0.09em;
+  gap: 7px;
 }
 .brand-symbol {
-  width: 27px;
-  height: 28px;
-  display: flex;
-  gap: 3px;
-  align-items: center;
-  margin-right: 10px;
-  transform: skew(-16deg);
-}
-.brand-symbol i {
-  width: 5px;
-  height: 17px;
-  background: var(--accent);
-}
-.brand-symbol i:nth-child(2) {
-  height: 27px;
-}
-.brand-symbol i:nth-child(3) {
-  height: 21px;
+  display: block;
+  width: 40px;
+  height: 40px;
 }
 .gallery-header nav {
   font-size: 13px;
@@ -499,20 +484,15 @@ footer > a:last-child:hover {
     height: 68px;
   }
   .wordmark {
-    font-size: 16px;
+    font-size: 20px;
     gap: 5px;
   }
   .gallery-header nav {
     font-size: 12px;
   }
   .brand-symbol {
-    width: 20px;
-    height: 24px;
-    gap: 2px;
-    margin-right: 6px;
-  }
-  .brand-symbol i {
-    width: 4px;
+    width: 34px;
+    height: 34px;
   }
   .collection-heading {
     align-items: stretch;

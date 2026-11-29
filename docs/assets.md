@@ -29,6 +29,6 @@ After an intentional change, update inventory checksums, validate permissions an
 
 ## Other art and previews
 
-The transparent population header and factory fallback illustration remain existing ImageGen-generated project art. They are separate from the cleared geographic sources and the code MIT grant. See [third-party notices](../THIRD_PARTY_NOTICES.md). The old generated grid has been replaced with reproducible original geometry in a texture.
+The transparent population header, factory fallback illustration and [Guanlan mark](../assets/art/guanlan-logo.png) are ImageGen-generated project art. The brand mark combines a dark teal viewing aperture and a rising wave on a transparent background. These assets are separate from the cleared geographic sources and the code MIT grant. See [third-party notices](../THIRD_PARTY_NOTICES.md). The old generated grid has been replaced with reproducible original geometry in a texture.
 
 Preview images and GIFs are recordings of actual pages. Population GIF intentionally shows continuous globe rotation; inspection GIF intentionally shows province hover and tooltip changes. Keep these focused, without mode switching or dialogs. Raw frames belong under ignored `.local/`; commit final optimized assets. Ensure all textures have loaded before recording. Capture real PNG/WebP bytes rather than renaming JPEG files.
