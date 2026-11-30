@@ -57,7 +57,7 @@ export function renderDonut(svg, data) {
   let offset = 0;
   const arcs = parts
     .map(([n, color]) => {
-      const share = (n / data.total) * 100;
+      const share = (n / (data.total || 1)) * 100;
       const result = `<circle cx="60" cy="60" r="47" pathLength="100" fill="none" stroke="${color}" stroke-width="9" stroke-dasharray="${Math.max(0, share - 1)} ${100 - Math.max(0, share - 1)}" stroke-dashoffset="${-offset}"/>`;
       offset += share;
       return result;

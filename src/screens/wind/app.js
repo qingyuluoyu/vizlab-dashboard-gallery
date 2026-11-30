@@ -3,16 +3,20 @@
   const $ = (s) => document.querySelector(s),
     $$ = (s) => [...document.querySelectorAll(s)];
   VizLabRuntime.mountStage($('#wind-screen'), 1920, 1080);
+  const { units: samples } = JSON.parse($('#screen-data').textContent);
+  const units = new Map(samples.map((unit) => [unit.id, unit]));
   const state = {
-      unit: 'G1029',
-      running: true,
-      wire: false,
-      explode: false,
-      flow: false,
-      auto: false,
-      cool: false,
-    },
-    units = WindDemoData.units;
+    unit: samples[0].id,
+    running: true,
+    wire: false,
+    explode: false,
+    flow: false,
+    auto: false,
+    cool: false,
+  };
+  const options = document.createDocumentFragment();
+  for (const { id } of samples) options.append(new Option(id, id));
+  $('#unit-select').replaceChildren(options);
   let toastTimer, previousFocus;
   function toast(text) {
     $('#wind-toast').textContent = text;
@@ -22,21 +26,20 @@
   }
   const details = {
     power: {
-      title: '有功功率 · POWER',
+      title: '功率监测 · POWER',
       text: '实时监测发电机输出与机组负荷，保持风能捕获与电网需求之间的平衡。',
-      stats: [
-        ['当前有功功率', '1563 kW'],
-        ['理论功率', '1340.42 kW'],
-        ['额定装机容量', '10 MW'],
-        ['运行状态', '并网运行'],
+      stats: (unit) => [
+        ['面板功率', `${state.running ? unit.power : 0} kW`],
+        ['当前有功功率', `${state.running ? unit.active : 0} kW`],
+        ['额定装机容量', `${unit.capacity} MW`],
+        ['运行状态', state.running ? '并网运行' : '待机'],
       ],
     },
     speed: {
       title: '风况监测 · WIND',
       text: '轮毂高度风速与风向的模拟观测数据。机组通过偏航与变桨系统调整迎风姿态。',
-      stats: [
-        ['瞬时风速', '5.6 m/s'],
-        ['十分钟平均风速', '5.4 m/s'],
+      stats: (unit) => [
+        ['瞬时风速', `${unit.speed} m/s`],
         ['切入风速', '3.0 m/s'],
         ['切出风速', '25.0 m/s'],
       ],
@@ -44,8 +47,8 @@
     direction: {
       title: '风向与偏航 · YAW',
       text: '偏航系统调整机舱与来流方向的夹角，减少偏航误差，保持发电效率。',
-      stats: [
-        ['当前风向', '30°'],
+      stats: (unit) => [
+        ['当前风向', `${unit.direction}°`],
         ['偏航误差', '0.8°'],
         ['偏航电机', '正常'],
         ['控制方式', '自动迎风'],
@@ -54,8 +57,8 @@
     temperature: {
       title: '温度监测 · THERMAL',
       text: '机组冷却回路持续管理发电机、变流器与齿轮箱的温升。',
-      stats: [
-        ['环境温度', '18 ℃'],
+      stats: (unit) => [
+        ['环境温度', `${unit.temp} ℃`],
         ['齿轮箱油温', '43.2 ℃'],
         ['发电机绕组', '52.8 ℃'],
         ['冷却系统', '正常'],
@@ -154,8 +157,8 @@
     yaw: {
       title: '偏航与塔筒 · TOWER',
       text: '偏航轴承、驱动系统与塔筒颈部构成机舱转向及承载结构。',
-      stats: [
-        ['偏航角度', '30°'],
+      stats: (unit) => [
+        ['偏航角度', `${unit.direction}°`],
         ['驱动状态', '自动'],
         ['塔筒振动', '0.21 mm/s'],
         ['结构状态', '正常'],
@@ -164,10 +167,11 @@
   };
   function showDetail(key) {
     const d = details[key] || details.rotor;
+    const stats = typeof d.stats === 'function' ? d.stats(units.get(state.unit)) : d.stats;
     previousFocus = document.activeElement;
     $('#detail-title').textContent = d.title;
     $('#detail-content').innerHTML =
-      `<p>${d.text}</p>${d.stats.map(([k, v]) => `<div class="detail-stat"><span>${k}</span><b>${v}</b></div>`).join('')}<p style="font-size:11px;color:#617e95;margin-top:22px">${state.unit} · 本页面为可交互数字孪生演示，控制与数据均为模拟。</p>`;
+      `<p>${d.text}</p>${stats.map(([k, v]) => `<div class="detail-stat"><span>${k}</span><b>${v}</b></div>`).join('')}<p style="font-size:11px;color:#617e95;margin-top:22px">${state.unit} · 本页面为可交互数字孪生演示，控制与数据均为模拟。</p>`;
     $('#wind-modal').classList.add('open');
     $('#close-detail').focus();
   }
@@ -245,10 +249,7 @@
     $('#wind-running span').textContent = state.running ? '运行中' : '已暂停';
     $('#unit-status').textContent = state.running ? '并网' : '待机';
     document.body.classList.toggle('stopped', !state.running);
-    $('#metric-power').textContent = state.running ? units[state.unit].power : '0';
-    $('#rpm').innerHTML = state.running
-      ? `${units[state.unit].rpm} <small>rpm</small>`
-      : '0 <small>rpm</small>';
+    updateOutput(units.get(state.unit));
     toast(state.running ? '模拟机组已恢复运行' : '模拟机组已暂停');
   };
   $('#wind-reset').onclick = () => {
@@ -263,18 +264,22 @@
     const visible = $('#model-annotations').classList.toggle('visible');
     $('#wind-annotations').setAttribute('aria-pressed', String(visible));
   };
+  function updateOutput(unit) {
+    $('#metric-power').textContent = state.running ? unit.power : 0;
+    $('#active-power').innerHTML = (state.running ? unit.active : 0) + ' <small>kW</small>';
+    $('#load-rate').innerHTML = (state.running ? unit.load : 0) + ' <small>%</small>';
+    $('#rpm').innerHTML = (state.running ? unit.rpm : 0) + ' <small>rpm</small>';
+  }
   function updateUnit() {
-    const d = units[state.unit];
+    const d = units.get(state.unit);
     $('#unit-name').textContent = state.unit;
-    $('#model-state').textContent = `10 MW / ${state.unit}`;
-    for (let k of ['power', 'speed', 'direction', 'temperature'])
-      $('#metric-' + k).textContent =
-        k === 'temperature' ? d.temp : k === 'power' && !state.running ? 0 : d[k];
-    for (let k of ['day', 'month', 'year']) $('#energy-' + k).textContent = d[k];
-    $('#active-power').innerHTML = d.active + ' <small>kW</small>';
-    $('#load-rate').innerHTML = d.load + ' <small>%</small>';
-    $('#rpm').innerHTML = (state.running ? d.rpm : 0) + ' <small>rpm</small>';
-    twin?.selectUnit(state.unit);
+    $('#unit-capacity').textContent = d.capacity + ' MW';
+    $('#model-state').textContent = `${d.capacity} MW / ${state.unit}`;
+    $('#metric-temperature').textContent = d.temp;
+    for (const k of ['speed', 'direction']) $('#metric-' + k).textContent = d[k];
+    for (const k of ['day', 'month', 'year']) $('#energy-' + k).textContent = d[k];
+    updateOutput(d);
+    twin?.selectUnit(d.rotorPhase);
     drawChart();
   }
   $('#unit-select').onchange = (e) => {
@@ -298,6 +303,8 @@
   function drawChart() {
     const svg = d3.select('#wind-chart');
     svg.selectAll('*').remove();
+    const mult = units.get(state.unit).trendScale;
+    const peak = Math.max(...Object.values(chartData).flat()) * mult;
     const W = 380,
       H = 245,
       m = { l: 31, r: 9, t: 8, b: 31 },
@@ -307,7 +314,8 @@
         .range([m.l, W - m.r]),
       y = d3
         .scaleLinear()
-        .domain([0, 60])
+        .domain([0, Math.max(60, peak)])
+        .nice(6)
         .range([H - m.b, m.t]);
     const defs = svg.append('defs');
     Object.keys(colors).forEach((k) => {
@@ -329,7 +337,7 @@
     svg
       .append('g')
       .selectAll('line')
-      .data(d3.range(0, 61, 10))
+      .data(y.ticks(6))
       .join('line')
       .attr('x1', m.l)
       .attr('x2', W - m.r)
@@ -379,7 +387,6 @@
       .attr('fill', '#c2cee0')
       .attr('font-size', 11)
       .attr('font-family', 'Arial');
-    const mult = state.unit === 'G1030' ? 1.07 : state.unit === 'G1031' ? 0.92 : 1;
     Object.keys(chartData).forEach((k) => {
       if (!visible[k]) return;
       const pts = chartData[k].map((v, i) => ({ x: i * 3, y: v * mult }));
@@ -467,19 +474,14 @@
   $$('[data-period]').forEach(
     (b) =>
       (b.onclick = () => {
-        const map = {
-            day: ['本日发电量', '12 万kWh', '较昨日 +8.2%'],
-            month: ['本月发电量', '300 万kWh', '月度计划完成 86.4%'],
-            year: ['本年发电量', '3212 万kWh', '累计减排 22,484 吨 CO₂'],
-          },
-          v = map[b.dataset.period];
+        const titles = { day: '本日发电量', month: '本月发电量', year: '本年发电量' };
         previousFocus = document.activeElement;
-        $('#detail-title').textContent = v[0];
+        $('#detail-title').textContent = titles[b.dataset.period];
         $('#detail-content').innerHTML =
-          `<div class="detail-stat"><span>${state.unit}</span><b>${units[state.unit][b.dataset.period]} 万kWh</b></div><p>${v[2]}</p><p>能源产出按当前选择机组展示。统计数据为演示值。</p>`;
+          `<div class="detail-stat"><span>${state.unit}</span><b>${units.get(state.unit)[b.dataset.period]} 万kWh</b></div><p>能源产出按当前选择机组展示。统计数据为演示值。</p>`;
         $('#wind-modal').classList.add('open');
         $('#close-detail').focus();
       }),
   );
-  drawChart();
+  updateUnit();
 })();

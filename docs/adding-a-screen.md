@@ -25,3 +25,24 @@
 场景需要校验必填字段、数值范围或跨行唯一性时，可在 [scene_data.py](../scripts/scene_data.py) 为该场景注册校验函数。构建失败会指出文件和字段，修正后再发布。
 
 参考[辣椒监测的数据文件](../src/screens/chili-monitor/data.json)和[全国人口的数据文件](../src/screens/population/data.json)。改完数据后，用 `npm run dev` 检查新增选项、空数据和图表，确认后提交源码，由现有发布流程生成页面。
+
+## 批量导入 CSV
+
+在仓库根目录用 `npm run data:import` 操作。通过 `--template` 获取表头，准备 UTF-8 的逗号分隔文件后先预检，再用 `--apply` 写入。
+
+```bash
+npm run data:import -- civic-pulse.reports --template
+npm run data:import -- civic-pulse.reports orders.csv follow-up.csv
+npm run data:import -- civic-pulse.reports orders.csv follow-up.csv --apply
+```
+
+| 表                        | 主键      | 写入位置       |
+| ------------------------- | --------- | -------------- |
+| `civic-pulse.reports`     | 工单 `id` | 市政示例工单   |
+| `wind.units`              | 机组 `id` | 风电机组目录   |
+| `chili-monitor.shipments` | `year`    | 辣椒出入库货值 |
+| `population.history`      | `year`    | 历年人口趋势   |
+
+列名需完整且唯一，顺序可调整。支持 UTF-8 BOM、带引号的逗号和换行。按主键新增或更新，批次内重复主键报错。校验覆盖列、字段类型、数据范围、场景引用和工单时间顺序。错误会给出 CSV 文件和行号，任一行失败时原 JSON 保持原样。相同数据再次导入时会识别为无变化。单批支持多个文件，总计最多 4 MiB 和 20,000 行。
+
+导入后检查 Git 差异，确认只包含可公开的样本再推送，GitHub Pages 会发布这些数据。原始 CSV 可放在被忽略的 `.local/`，便于预检时隔离输入。新增可导入表时在 [import_scene_csv.py](../scripts/import_scene_csv.py) 注册表名、集合、主键和列类型，并在场景校验器里定义业务约束。

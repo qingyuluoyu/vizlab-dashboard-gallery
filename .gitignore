@@ -11,3 +11,4 @@ __pycache__/
 .env.*
 !.env.example
 _source-import.zip
+.scene-import-*

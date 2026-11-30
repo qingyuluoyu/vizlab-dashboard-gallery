@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { districts, services, snapshot, reports } from '../src/screens/civic-pulse/data.js';
+import { createCivicData, services } from '../src/screens/civic-pulse/data.js';
+
+const file = new URL('../src/screens/civic-pulse/data.json', import.meta.url);
+const { districts, snapshot, reports } = createCivicData(JSON.parse(readFileSync(file, 'utf8')));
 
 test('municipal service and district slices reconcile with the 24-hour ledger', () => {
   const sum = (series) => series.reduce((a, b) => a + b, 0);
   const city = snapshot();
+  assert.equal(city.total, 4376);
+  assert.equal(reports.length, 72);
   assert.equal(sum(city.byDistrict), city.total);
   assert.equal(sum(city.byService), city.total);
   assert.equal(new Set(reports.map((r) => r.id)).size, reports.length);

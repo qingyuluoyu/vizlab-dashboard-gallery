@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { snapshot } from '../../src/screens/civic-pulse/data.js';
+import { readFileSync } from 'node:fs';
+import { createCivicData } from '../../src/screens/civic-pulse/data.js';
+
+const file = new URL('../../src/screens/civic-pulse/data.json', import.meta.url);
+const { snapshot } = createCivicData(JSON.parse(readFileSync(file, 'utf8')));
 
 test.use({ reducedMotion: 'reduce' });
 test('district, canopy, work orders and hourly chart share a municipal snapshot', async ({

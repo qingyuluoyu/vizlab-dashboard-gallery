@@ -388,6 +388,16 @@ a {
 .feed-panel {
   grid-area: feed;
 }
+.empty-orders {
+  padding: 0.8rem;
+  font-size: 0.875rem;
+}
+.order-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
 .panel-title {
   display: flex;
   align-items: center;

@@ -32,7 +32,9 @@ def source_files():
             p
             for folder in SOURCE_DIRS
             for p in (ROOT / folder).rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts
+            if p.is_file()
+            and "__pycache__" not in p.parts
+            and not p.name.startswith(".scene-import-")
         ]
         + [ROOT / p for p in SOURCE_FILES if (ROOT / p).is_file()]
     )

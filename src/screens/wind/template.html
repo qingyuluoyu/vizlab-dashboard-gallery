@@ -47,7 +47,7 @@
             </div>
             <div class="turbine-basic">
               <div class="little-bars"></div>
-              <p>风机名称 <b id="unit-name">G1029</b></p>
+              <p>风机名称 <b id="unit-name">—</b></p>
               <p>运行状态 <strong id="unit-status">并网</strong></p>
               <div class="cyan-rule"></div>
             </div>
@@ -105,7 +105,7 @@
             <p><i>▸</i>移交生产日期：<b>2022-03-30 06:30:21</b></p>
           </div>
           <div class="identity-block blue">
-            <p><i>▸</i>装机容量：<b>10 MW</b></p>
+            <p><i>▸</i>装机容量：<b id="unit-capacity">—</b></p>
             <p><i>▸</i>风机类型：<b>海上风力发电机</b></p>
           </div>
           <div class="identity-block teal">
@@ -116,11 +116,7 @@
         <section class="wind-center" aria-label="三维风机数字孪生">
           <div class="unit-selector">
             <label for="unit-select">当前风机：</label
-            ><select id="unit-select">
-              <option>G1029</option>
-              <option>G1030</option>
-              <option>G1031</option>
-            </select>
+            ><select id="unit-select"></select>
           </div>
           <div id="turbine-host">
             <div class="model-loading"><span></span><b>正在构建三维机组</b></div>
@@ -186,9 +182,7 @@
             ><button id="wind-flow" aria-pressed="false">发电工艺<span>能量流向</span></button>
           </div>
           <div class="model-bottom-line"></div>
-          <div class="live-model">
-            <i></i>实时数字孪生 <span id="model-state">10 MW / G1029</span>
-          </div>
+          <div class="live-model"><i></i>实时数字孪生 <span id="model-state">—</span></div>
         </section>
         <aside class="wind-right">
           <section class="generation">
@@ -292,8 +286,8 @@
     <script>
       /*__RUNTIME__*/
     </script>
-    <script>
-      /*__SCREEN_DATA__*/
+    <script id="screen-data" type="application/json">
+      /*__SCREEN_DATA_JSON__*/
     </script>
     <script>
       /*__WIND_JS__*/

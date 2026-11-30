@@ -21,6 +21,7 @@
     "build:inspection": "node scripts/tasks.mjs build --target inspection",
     "build:home": "node scripts/tasks.mjs build --target home",
     "check": "node scripts/check.mjs",
+    "data:import": "node scripts/tasks.mjs import-data",
     "test": "node scripts/tasks.mjs test && node --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "format": "prettier --write src config scripts tests docs *.md .github package.json playwright.config.mjs .prettierrc.json && node scripts/tasks.mjs format-python",

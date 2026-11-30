@@ -26,6 +26,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [task, ...args] = process.argv.slice(2);
   try {
     if (task === 'build') run(python(), ['-X', 'utf8', 'scripts/build.py', ...args]);
+    else if (task === 'import-data')
+      run(python(), ['-X', 'utf8', 'scripts/import_scene_csv.py', ...args]);
     else if (task === 'format-python')
       run(python(), ['-X', 'utf8', '-m', 'black', 'scripts', 'tests', ...args]);
     else if (task === 'test')

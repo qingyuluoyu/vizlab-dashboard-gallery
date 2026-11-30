@@ -870,9 +870,9 @@
           target.set(1, -1.4, 0);
           updateCamera();
         },
-        selectUnit(id) {
+        selectUnit(rotorPhase) {
           reset();
-          rotor.rotation.x = id === 'G1031' ? 0.15 : id === 'G1030' ? 0 : -0.25;
+          rotor.rotation.x = rotorPhase;
         },
         dispose() {
           if (disposed) return;

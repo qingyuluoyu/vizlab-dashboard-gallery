@@ -3,7 +3,7 @@
 from pathlib import Path
 import base64, hashlib, html as html_module, io, json, mimetypes, re, shutil, subprocess
 from PIL import Image, ImageDraw, ImageOps, ImageFilter, __version__ as PIL_VERSION
-from scene_data import validate_scene_data
+from scene_data import read_scene_data
 
 ROOT = Path(__file__).resolve().parents[1]
 MIME_TYPES = mimetypes.MimeTypes()
@@ -81,23 +81,14 @@ def digest(data):
 
 
 def load_screen_data(path):
-    def unique_fields(pairs):
-        fields = {}
-        for key, value in pairs:
-            if key in fields:
-                raise ValueError(f"Duplicate JSON field: {key}")
-            fields[key] = value
-        return fields
-
     try:
-        data = json.loads(
-            path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields
-        )
-        if not isinstance(data, dict):
-            raise ValueError("Scene data must be a JSON object")
-        validate_scene_data(path.parent.name, data)
         return (
-            json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            json.dumps(
+                read_scene_data(path),
+                ensure_ascii=False,
+                allow_nan=False,
+                separators=(",", ":"),
+            )
             .replace("<", r"\u003c")
             .replace("/*__", r"\u002f*__")
         )

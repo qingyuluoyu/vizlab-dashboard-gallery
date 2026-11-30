@@ -1,0 +1,698 @@
+{
+  "source": "观澜本地演示样本",
+  "snapshotDate": "2026-11-26",
+  "districts": [
+    {
+      "id": "gulou",
+      "name": "鼓楼区",
+      "place": "西湖片区",
+      "tickets": [186, 254, 124, 221],
+      "sensors": 1540
+    },
+    {
+      "id": "taijiang",
+      "name": "台江区",
+      "place": "上下杭片区",
+      "tickets": [203, 189, 136, 194],
+      "sensors": 1264
+    },
+    {
+      "id": "cangshan",
+      "name": "仓山区",
+      "place": "南台片区",
+      "tickets": [266, 279, 182, 215],
+      "sensors": 1876
+    },
+    {
+      "id": "jinan",
+      "name": "晋安区",
+      "place": "东湖片区",
+      "tickets": [187, 228, 143, 192],
+      "sensors": 1568
+    },
+    {
+      "id": "mawei",
+      "name": "马尾区",
+      "place": "江滨片区",
+      "tickets": [124, 158, 85, 126],
+      "sensors": 1084
+    },
+    {
+      "id": "changle",
+      "name": "长乐区",
+      "place": "吴航片区",
+      "tickets": [173, 211, 132, 168],
+      "sensors": 1328
+    }
+  ],
+  "reports": [
+    {
+      "id": "MZ-1126-1001",
+      "districtId": "gulou",
+      "serviceId": "water",
+      "title": "雨水口清疏",
+      "receivedAt": "15:59",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1016",
+      "districtId": "taijiang",
+      "serviceId": "roads",
+      "title": "桥梁伸缩缝养护",
+      "receivedAt": "15:19",
+      "assignedAt": "15:28",
+      "closedAt": "15:56"
+    },
+    {
+      "id": "MZ-1126-1031",
+      "districtId": "cangshan",
+      "serviceId": "lights",
+      "title": "单灯终端复核",
+      "receivedAt": "15:44",
+      "assignedAt": "15:53",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1046",
+      "districtId": "jinan",
+      "serviceId": "clean",
+      "title": "滨水步道清扫",
+      "receivedAt": "15:50",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1013",
+      "districtId": "taijiang",
+      "serviceId": "water",
+      "title": "排水井盖巡修",
+      "receivedAt": "15:38",
+      "assignedAt": "15:47",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1028",
+      "districtId": "cangshan",
+      "serviceId": "roads",
+      "title": "人行道铺装修补",
+      "receivedAt": "15:44",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1043",
+      "districtId": "jinan",
+      "serviceId": "lights",
+      "title": "路灯回路检修",
+      "receivedAt": "15:04",
+      "assignedAt": "15:13",
+      "closedAt": "15:41"
+    },
+    {
+      "id": "MZ-1126-1058",
+      "districtId": "mawei",
+      "serviceId": "clean",
+      "title": "转运点设施维护",
+      "receivedAt": "15:29",
+      "assignedAt": "15:38",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1025",
+      "districtId": "cangshan",
+      "serviceId": "water",
+      "title": "泵站液位复核",
+      "receivedAt": "14:58",
+      "assignedAt": "15:07",
+      "closedAt": "15:35"
+    },
+    {
+      "id": "MZ-1126-1040",
+      "districtId": "jinan",
+      "serviceId": "roads",
+      "title": "路面沉降巡查",
+      "receivedAt": "15:23",
+      "assignedAt": "15:32",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1055",
+      "districtId": "mawei",
+      "serviceId": "lights",
+      "title": "桥下照明巡查",
+      "receivedAt": "15:29",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1070",
+      "districtId": "changle",
+      "serviceId": "clean",
+      "title": "巷道保洁复查",
+      "receivedAt": "14:49",
+      "assignedAt": "14:58",
+      "closedAt": "15:26"
+    },
+    {
+      "id": "MZ-1126-1037",
+      "districtId": "jinan",
+      "serviceId": "water",
+      "title": "雨水口清疏",
+      "receivedAt": "15:23",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1052",
+      "districtId": "mawei",
+      "serviceId": "roads",
+      "title": "桥梁伸缩缝养护",
+      "receivedAt": "14:43",
+      "assignedAt": "14:52",
+      "closedAt": "15:20"
+    },
+    {
+      "id": "MZ-1126-1067",
+      "districtId": "changle",
+      "serviceId": "lights",
+      "title": "单灯终端复核",
+      "receivedAt": "15:08",
+      "assignedAt": "15:17",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1010",
+      "districtId": "gulou",
+      "serviceId": "clean",
+      "title": "滨水步道清扫",
+      "receivedAt": "15:14",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1002",
+      "districtId": "gulou",
+      "serviceId": "water",
+      "title": "排水井盖巡修",
+      "receivedAt": "15:02",
+      "assignedAt": "15:11",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1049",
+      "districtId": "mawei",
+      "serviceId": "water",
+      "title": "排水井盖巡修",
+      "receivedAt": "15:02",
+      "assignedAt": "15:11",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1064",
+      "districtId": "changle",
+      "serviceId": "roads",
+      "title": "人行道铺装修补",
+      "receivedAt": "15:08",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1017",
+      "districtId": "taijiang",
+      "serviceId": "roads",
+      "title": "人行道铺装修补",
+      "receivedAt": "15:07",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1007",
+      "districtId": "gulou",
+      "serviceId": "lights",
+      "title": "路灯回路检修",
+      "receivedAt": "14:28",
+      "assignedAt": "14:37",
+      "closedAt": "15:05"
+    },
+    {
+      "id": "MZ-1126-1032",
+      "districtId": "cangshan",
+      "serviceId": "lights",
+      "title": "路灯回路检修",
+      "receivedAt": "14:26",
+      "assignedAt": "14:35",
+      "closedAt": "15:03"
+    },
+    {
+      "id": "MZ-1126-1022",
+      "districtId": "taijiang",
+      "serviceId": "clean",
+      "title": "转运点设施维护",
+      "receivedAt": "14:53",
+      "assignedAt": "15:02",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1047",
+      "districtId": "jinan",
+      "serviceId": "clean",
+      "title": "转运点设施维护",
+      "receivedAt": "14:50",
+      "assignedAt": "14:59",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1061",
+      "districtId": "changle",
+      "serviceId": "water",
+      "title": "泵站液位复核",
+      "receivedAt": "14:22",
+      "assignedAt": "14:31",
+      "closedAt": "14:59"
+    },
+    {
+      "id": "MZ-1126-1004",
+      "districtId": "gulou",
+      "serviceId": "roads",
+      "title": "路面沉降巡查",
+      "receivedAt": "14:47",
+      "assignedAt": "14:56",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1014",
+      "districtId": "taijiang",
+      "serviceId": "water",
+      "title": "泵站液位复核",
+      "receivedAt": "14:18",
+      "assignedAt": "14:27",
+      "closedAt": "14:55"
+    },
+    {
+      "id": "MZ-1126-1019",
+      "districtId": "taijiang",
+      "serviceId": "lights",
+      "title": "桥下照明巡查",
+      "receivedAt": "14:53",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1029",
+      "districtId": "cangshan",
+      "serviceId": "roads",
+      "title": "路面沉降巡查",
+      "receivedAt": "14:42",
+      "assignedAt": "14:51",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1034",
+      "districtId": "cangshan",
+      "serviceId": "clean",
+      "title": "巷道保洁复查",
+      "receivedAt": "14:13",
+      "assignedAt": "14:22",
+      "closedAt": "14:50"
+    },
+    {
+      "id": "MZ-1126-1044",
+      "districtId": "jinan",
+      "serviceId": "lights",
+      "title": "桥下照明巡查",
+      "receivedAt": "14:47",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1059",
+      "districtId": "mawei",
+      "serviceId": "clean",
+      "title": "巷道保洁复查",
+      "receivedAt": "14:06",
+      "assignedAt": "14:15",
+      "closedAt": "14:43"
+    },
+    {
+      "id": "MZ-1126-1026",
+      "districtId": "cangshan",
+      "serviceId": "water",
+      "title": "雨水口清疏",
+      "receivedAt": "14:39",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1041",
+      "districtId": "jinan",
+      "serviceId": "roads",
+      "title": "桥梁伸缩缝养护",
+      "receivedAt": "13:58",
+      "assignedAt": "14:07",
+      "closedAt": "14:35"
+    },
+    {
+      "id": "MZ-1126-1056",
+      "districtId": "mawei",
+      "serviceId": "lights",
+      "title": "单灯终端复核",
+      "receivedAt": "14:22",
+      "assignedAt": "14:31",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1071",
+      "districtId": "changle",
+      "serviceId": "clean",
+      "title": "滨水步道清扫",
+      "receivedAt": "14:27",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1003",
+      "districtId": "gulou",
+      "serviceId": "water",
+      "title": "泵站液位复核",
+      "receivedAt": "13:46",
+      "assignedAt": "13:55",
+      "closedAt": "14:23"
+    },
+    {
+      "id": "MZ-1126-1038",
+      "districtId": "jinan",
+      "serviceId": "water",
+      "title": "排水井盖巡修",
+      "receivedAt": "14:14",
+      "assignedAt": "14:23",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1053",
+      "districtId": "mawei",
+      "serviceId": "roads",
+      "title": "人行道铺装修补",
+      "receivedAt": "14:19",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1018",
+      "districtId": "taijiang",
+      "serviceId": "roads",
+      "title": "路面沉降巡查",
+      "receivedAt": "14:09",
+      "assignedAt": "14:18",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1068",
+      "districtId": "changle",
+      "serviceId": "lights",
+      "title": "路灯回路检修",
+      "receivedAt": "13:38",
+      "assignedAt": "13:47",
+      "closedAt": "14:15"
+    },
+    {
+      "id": "MZ-1126-1033",
+      "districtId": "cangshan",
+      "serviceId": "lights",
+      "title": "桥下照明巡查",
+      "receivedAt": "14:13",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1011",
+      "districtId": "gulou",
+      "serviceId": "clean",
+      "title": "转运点设施维护",
+      "receivedAt": "14:02",
+      "assignedAt": "14:11",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1048",
+      "districtId": "jinan",
+      "serviceId": "clean",
+      "title": "巷道保洁复查",
+      "receivedAt": "13:31",
+      "assignedAt": "13:40",
+      "closedAt": "14:08"
+    },
+    {
+      "id": "MZ-1126-1050",
+      "districtId": "mawei",
+      "serviceId": "water",
+      "title": "泵站液位复核",
+      "receivedAt": "13:30",
+      "assignedAt": "13:39",
+      "closedAt": "14:07"
+    },
+    {
+      "id": "MZ-1126-1015",
+      "districtId": "taijiang",
+      "serviceId": "water",
+      "title": "雨水口清疏",
+      "receivedAt": "14:03",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1065",
+      "districtId": "changle",
+      "serviceId": "roads",
+      "title": "路面沉降巡查",
+      "receivedAt": "13:54",
+      "assignedAt": "14:03",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1008",
+      "districtId": "gulou",
+      "serviceId": "lights",
+      "title": "桥下照明巡查",
+      "receivedAt": "13:59",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1030",
+      "districtId": "cangshan",
+      "serviceId": "roads",
+      "title": "桥梁伸缩缝养护",
+      "receivedAt": "13:21",
+      "assignedAt": "13:30",
+      "closedAt": "13:58"
+    },
+    {
+      "id": "MZ-1126-1023",
+      "districtId": "taijiang",
+      "serviceId": "clean",
+      "title": "巷道保洁复查",
+      "receivedAt": "13:18",
+      "assignedAt": "13:27",
+      "closedAt": "13:55"
+    },
+    {
+      "id": "MZ-1126-1045",
+      "districtId": "jinan",
+      "serviceId": "lights",
+      "title": "单灯终端复核",
+      "receivedAt": "13:44",
+      "assignedAt": "13:53",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1062",
+      "districtId": "changle",
+      "serviceId": "water",
+      "title": "雨水口清疏",
+      "receivedAt": "13:51",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1060",
+      "districtId": "mawei",
+      "serviceId": "clean",
+      "title": "滨水步道清扫",
+      "receivedAt": "13:48",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1005",
+      "districtId": "gulou",
+      "serviceId": "roads",
+      "title": "桥梁伸缩缝养护",
+      "receivedAt": "13:10",
+      "assignedAt": "13:19",
+      "closedAt": "13:47"
+    },
+    {
+      "id": "MZ-1126-1020",
+      "districtId": "taijiang",
+      "serviceId": "lights",
+      "title": "单灯终端复核",
+      "receivedAt": "13:34",
+      "assignedAt": "13:43",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1027",
+      "districtId": "cangshan",
+      "serviceId": "water",
+      "title": "排水井盖巡修",
+      "receivedAt": "13:34",
+      "assignedAt": "13:43",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1035",
+      "districtId": "cangshan",
+      "serviceId": "clean",
+      "title": "滨水步道清扫",
+      "receivedAt": "13:39",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1042",
+      "districtId": "jinan",
+      "serviceId": "roads",
+      "title": "人行道铺装修补",
+      "receivedAt": "13:38",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1057",
+      "districtId": "mawei",
+      "serviceId": "lights",
+      "title": "路灯回路检修",
+      "receivedAt": "12:56",
+      "assignedAt": "13:05",
+      "closedAt": "13:33"
+    },
+    {
+      "id": "MZ-1126-1072",
+      "districtId": "changle",
+      "serviceId": "clean",
+      "title": "转运点设施维护",
+      "receivedAt": "13:19",
+      "assignedAt": "13:28",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1039",
+      "districtId": "jinan",
+      "serviceId": "water",
+      "title": "泵站液位复核",
+      "receivedAt": "12:46",
+      "assignedAt": "12:55",
+      "closedAt": "13:23"
+    },
+    {
+      "id": "MZ-1126-1054",
+      "districtId": "mawei",
+      "serviceId": "roads",
+      "title": "路面沉降巡查",
+      "receivedAt": "13:09",
+      "assignedAt": "13:18",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1069",
+      "districtId": "changle",
+      "serviceId": "lights",
+      "title": "桥下照明巡查",
+      "receivedAt": "13:13",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1012",
+      "districtId": "gulou",
+      "serviceId": "clean",
+      "title": "巷道保洁复查",
+      "receivedAt": "12:31",
+      "assignedAt": "12:40",
+      "closedAt": "13:08"
+    },
+    {
+      "id": "MZ-1126-1051",
+      "districtId": "mawei",
+      "serviceId": "water",
+      "title": "雨水口清疏",
+      "receivedAt": "13:03",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1066",
+      "districtId": "changle",
+      "serviceId": "roads",
+      "title": "桥梁伸缩缝养护",
+      "receivedAt": "12:21",
+      "assignedAt": "12:30",
+      "closedAt": "12:58"
+    },
+    {
+      "id": "MZ-1126-1009",
+      "districtId": "gulou",
+      "serviceId": "lights",
+      "title": "单灯终端复核",
+      "receivedAt": "12:44",
+      "assignedAt": "12:53",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1024",
+      "districtId": "taijiang",
+      "serviceId": "clean",
+      "title": "滨水步道清扫",
+      "receivedAt": "12:48",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1063",
+      "districtId": "changle",
+      "serviceId": "water",
+      "title": "排水井盖巡修",
+      "receivedAt": "12:34",
+      "assignedAt": "12:43",
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1006",
+      "districtId": "gulou",
+      "serviceId": "roads",
+      "title": "人行道铺装修补",
+      "receivedAt": "12:38",
+      "assignedAt": null,
+      "closedAt": null
+    },
+    {
+      "id": "MZ-1126-1021",
+      "districtId": "taijiang",
+      "serviceId": "lights",
+      "title": "路灯回路检修",
+      "receivedAt": "11:56",
+      "assignedAt": "12:05",
+      "closedAt": "12:33"
+    },
+    {
+      "id": "MZ-1126-1036",
+      "districtId": "cangshan",
+      "serviceId": "clean",
+      "title": "转运点设施维护",
+      "receivedAt": "12:19",
+      "assignedAt": "12:28",
+      "closedAt": null
+    }
+  ]
+}

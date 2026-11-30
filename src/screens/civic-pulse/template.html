@@ -94,7 +94,7 @@
           <h1>智慧市政运行中枢</h1>
         </div>
         <div class="mast-meta">
-          <time datetime="2026-11-26T16:00:00+08:00"><b>16:00</b><small>2026.11.26</small></time
+          <time id="snapshot-stamp"><b>16:00</b><small>模拟快照</small></time
           ><a class="home-link" href="home.html"
             ><svg class="icon"><use href="#i-exit" /></svg><span>返回展厅</span></a
           >
@@ -232,7 +232,7 @@
         </section>
         <section class="panel feed-panel">
           <header class="panel-title">
-            <h2>现场动态</h2>
+            <h2>现场动态 <small class="panel-unit">示例工单</small></h2>
             <button type="button" id="all-events" class="clear">
               查看工单 <span aria-hidden="true">↗</span>
             </button>
@@ -258,6 +258,9 @@
       <h2 id="dialog-title"></h2>
       <div id="dialog-content"></div>
     </dialog>
+    <script id="screen-data" type="application/json">
+      /*__SCREEN_DATA_JSON__*/
+    </script>
     <script>
       /*__RUNTIME__*/
     </script>

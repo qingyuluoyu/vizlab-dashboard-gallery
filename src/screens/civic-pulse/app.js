@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-import { services, districts, snapshot, reports, states, clock, hourAt } from './data.js';
+import { services, createCivicData, states, clock, hourAt } from './data.js';
 import { renderFlow, renderDonut, spark, statusColors } from './charts.js';
 import { mountCanopy } from './scene.js';
 import { mountChrome } from './chrome.js';
@@ -7,6 +7,20 @@ import { mountChrome } from './chrome.js';
 const by = (id) => document.getElementById(id);
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const number = (n) => n.toLocaleString('zh-CN');
+const percent = (n) => n?.toFixed(1) ?? '—';
+const escape = (value) =>
+  value.replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch],
+  );
+const source = JSON.parse(by('screen-data').textContent);
+const { districts, reports, snapshot } = createCivicData(source);
+const reportById = new Map(reports.map((report) => [report.id, report]));
+const snapshotStamp = by('snapshot-stamp');
+snapshotStamp.dateTime = source.snapshotDate + 'T16:00:00+08:00';
+snapshotStamp.querySelector('small').textContent = source.snapshotDate.replaceAll('-', '.');
+const emptyOrders = '<p class="empty-orders">暂无匹配的示例工单</p>';
+const ordersPerPage = 50;
 const abort = new AbortController(),
   opts = { signal: abort.signal };
 let district = -1,
@@ -17,6 +31,7 @@ let district = -1,
   cursor = -1,
   feed = [],
   dialogList = [],
+  dialogPage = 0,
   opener = null,
   fromList = false;
 by('services').innerHTML = services
@@ -34,7 +49,7 @@ by('pins').innerHTML = services
 by('district-list').innerHTML = ['全市', ...districts.map((d) => d.name)]
   .map(
     (name, i) =>
-      `<button type="button" class="district" data-district="${i - 1}"><strong>${name}</strong><small></small></button>`,
+      `<button type="button" class="district" data-district="${i - 1}"><strong>${escape(name)}</strong><small></small></button>`,
   )
   .join('');
 const pins = [...by('pins').children],
@@ -55,7 +70,7 @@ const tree = mountCanopy(by('canopy'), pins, (playing, gpu) => {
 });
 
 function eventRow(r) {
-  return `<button type="button" class="event-row" data-event="${r.id}" style="--tone:${statusColors[r.status]}"><i></i><span><strong>${r.title}</strong><small>${districts[r.d].name} · ${states[r.status]}</small></span><time>${clock(r.minute)}</time></button>`;
+  return `<button type="button" class="event-row" data-event="${r.id}" style="--tone:${statusColors[r.status]}"><i></i><span><strong>${escape(r.title)}</strong><small>${escape(districts[r.d].name)} · ${states[r.status]}</small></span><time>${clock(r.minute)}</time></button>`;
 }
 function hideCursor() {
   cursor = -1;
@@ -70,19 +85,20 @@ function updateChart() {
 }
 function render(sendSignal = true) {
   data = snapshot(district, service);
-  by('health').textContent = data.health.toFixed(1);
-  by('health-bar').style.width = data.health + '%';
+  by('health').textContent = percent(data.health);
+  by('health-bar').style.width = (data.health ?? 0) + '%';
   by('tickets').textContent = number(data.total);
-  by('timely').textContent = data.timely.toFixed(1);
-  by('timely-bar').style.width = data.timely + '%';
+  by('timely').textContent = percent(data.timely);
+  by('timely-bar').style.width = (data.timely ?? 0) + '%';
   by('online').textContent = number(data.online);
-  by('availability').textContent = data.availability.toFixed(1) + '%';
+  by('availability').textContent =
+    data.availability == null ? '—' : percent(data.availability) + '%';
   by('spark').setAttribute('d', spark(data.inFlow.slice(-12)));
   by('hero-location').textContent = '福州 · ' + (district < 0 ? '全市' : districts[district].name);
   by('signal-name').textContent = service < 0 ? '全域感知' : services[service].name + '信号';
   by('signal-dot').style.background = service < 0 ? 'var(--teal)' : services[service].color;
   by('clear-service').disabled = service < 0;
-  const max = Math.max(...data.byService);
+  const max = Math.max(1, ...data.byService);
   serviceRows.forEach((b, i) => {
     b.setAttribute('aria-pressed', String(i === service));
     pins[i].setAttribute('aria-pressed', String(i === service));
@@ -96,7 +112,7 @@ function render(sendSignal = true) {
       number(i === 0 ? all : data.byDistrict[i - 1]) + '<i>件</i>';
   });
   renderDonut(by('donut'), data);
-  by('done-percent').textContent = ((100 * data.done) / data.total).toFixed(1) + '%';
+  by('done-percent').textContent = data.total ? percent((100 * data.done) / data.total) + '%' : '—';
   by('state-list').innerHTML = [2, 1, 0]
     .map(
       (i) =>
@@ -107,7 +123,7 @@ function render(sendSignal = true) {
   feed = reports.filter(
     (r) => (district < 0 || r.d === district) && (service < 0 || r.s === service),
   );
-  by('feed').innerHTML = feed.slice(0, 4).map(eventRow).join('');
+  by('feed').innerHTML = feed.slice(0, 4).map(eventRow).join('') || emptyOrders;
   tree.select(service, data.byService, sendSignal);
 }
 
@@ -155,7 +171,17 @@ const dialog = by('work-dialog');
 function dispatchList() {
   fromList = true;
   by('dialog-title').textContent = '现场工单';
-  by('dialog-content').innerHTML = dialogList.map(eventRow).join('');
+  const start = dialogPage * ordersPerPage;
+  const pages = Math.ceil(dialogList.length / ordersPerPage);
+  const items = dialogList
+    .slice(start, start + ordersPerPage)
+    .map(eventRow)
+    .join('');
+  const pagination =
+    pages > 1
+      ? `<nav class="order-pages" aria-label="工单分页"><button class="clear" type="button" data-order-page="-1" ${dialogPage === 0 ? 'disabled' : ''}>上一页</button><span>${dialogPage + 1} / ${pages}</span><button class="clear" type="button" data-order-page="1" ${dialogPage + 1 >= pages ? 'disabled' : ''}>下一页</button></nav>`
+      : '';
+  by('dialog-content').innerHTML = pagination + (items || emptyOrders);
   dialog.scrollTop = 0;
   if (!dialog.open) dialog.showModal();
   by('close-dialog').focus();
@@ -173,7 +199,7 @@ function detail(report) {
     ['当前状态', states[report.status]],
   ];
   by('dialog-content').innerHTML =
-    `<dl class="details">${props.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><h3>处置记录</h3><ol class="steps">${report.stages.map((v, i) => `<li><time>${clock(v)}</time>${['事件受理入库', '派单至养护班组', '现场复核并办结'][i]}</li>`).join('')}</ol>${fromList ? '<button class="clear" type="button" data-back>返回工单列表</button>' : ''}`;
+    `<dl class="details">${props.map(([k, v]) => `<div><dt>${k}</dt><dd>${escape(v)}</dd></div>`).join('')}</dl><h3>处置记录</h3><ol class="steps">${report.stages.map((v, i) => `<li><time>${clock(v)}</time>${['事件受理入库', '派单至养护班组', '现场复核并办结'][i]}</li>`).join('')}</ol>${fromList ? '<button class="clear" type="button" data-back>返回工单列表</button>' : ''}`;
   dialog.scrollTop = 0;
   if (!dialog.open) dialog.showModal();
   by('close-dialog').focus();
@@ -203,7 +229,7 @@ document.addEventListener(
       return;
     }
     if (b.dataset.event) {
-      const report = reports.find((r) => r.id === b.dataset.event);
+      const report = reportById.get(b.dataset.event);
       if (!dialog.open) {
         opener = b;
         fromList = false;
@@ -212,6 +238,11 @@ document.addEventListener(
       return;
     }
     if (b.hasAttribute('data-back')) {
+      dispatchList();
+      return;
+    }
+    if (b.dataset.orderPage) {
+      dialogPage += Number(b.dataset.orderPage);
       dispatchList();
       return;
     }
@@ -225,6 +256,7 @@ document.addEventListener(
       case 'all-events':
         opener = b;
         dialogList = feed;
+        dialogPage = 0;
         dispatchList();
         break;
       case 'close-dialog':
