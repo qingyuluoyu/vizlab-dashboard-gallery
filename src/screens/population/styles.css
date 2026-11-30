@@ -903,6 +903,12 @@ select:focus-visible {
 .map-legend small:last-child {
   text-align: right;
 }
+.map-legend[data-empty] :is(i, small) {
+  display: none;
+}
+.map-legend[data-empty] span {
+  grid-column: 1 / -1;
+}
 .globe-hint {
   position: absolute;
   left: 1495px;

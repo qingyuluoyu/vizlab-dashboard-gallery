@@ -111,8 +111,8 @@
           </div>
           <button id="population-title" class="population-title">全国人口统计总览</button>
           <button class="header-date" id="date-picker" aria-label="选择统计年份">
-            <span id="population-date">2022.05.10</span
-            ><strong id="population-clock">23:23:52</strong><i></i>
+            <span id="population-date">演示样本</span><strong id="population-clock">23:23:52</strong
+            ><i></i>
           </button>
         </header>
         <svg class="left-rail" viewBox="0 0 45 1055" aria-hidden="true">
@@ -139,7 +139,7 @@
           <div class="p-panel-heading">
             <i class="heading-orb"></i>
             <h2>性别构成</h2>
-            <span>男女比例</span
+            <span>人数为固定样本</span
             ><button class="panel-more" data-detail="gender" aria-label="展开性别构成">···</button>
           </div>
           <div class="gender-metrics">
@@ -165,14 +165,14 @@
             class="p-chart"
             viewBox="0 0 480 160"
             role="img"
-            aria-label="2019至2022年性别比"
+            aria-label="各年性别比演示样本"
           ></svg>
         </section>
         <section class="p-panel household-panel">
           <div class="p-panel-heading">
             <i class="heading-orb"></i>
             <h2>户别人口</h2>
-            <span>家庭户与集体户</span
+            <span>固定样本</span
             ><button class="panel-more" data-detail="household" aria-label="展开户别人口">
               ···
             </button>
@@ -183,7 +183,7 @@
           <div class="p-panel-heading">
             <i class="heading-orb"></i>
             <h2>地区分布</h2>
-            <span>按区域统计</span
+            <span>固定样本</span
             ><button class="panel-more" data-detail="region" aria-label="展开地区分布">···</button>
           </div>
           <svg
@@ -199,7 +199,7 @@
           <div class="p-panel-heading">
             <i class="heading-orb"></i>
             <h2>民族/城乡分布</h2>
-            <span>人口类别</span
+            <span>固定样本</span
             ><button class="panel-more" data-detail="composition" aria-label="展开民族城乡分布">
               ···
             </button>
@@ -229,7 +229,7 @@
           <div class="p-panel-heading">
             <i class="heading-orb"></i>
             <h2>年龄构成</h2>
-            <span>按年龄组统计</span
+            <span>固定样本</span
             ><button class="panel-more" data-detail="age" aria-label="展开年龄构成">···</button>
           </div>
           <svg
@@ -250,7 +250,7 @@
           </button>
         </nav>
         <div id="map-legend" class="map-legend" hidden>
-          <span>人口密度</span><i></i><small>低</small><small>高</small>
+          <span>常住人口样本</span><i></i><small>低</small><small>高</small>
         </div>
         <button class="reset-globe" id="reset-globe" aria-label="复位地球视角">
           <span class="diamond-frame frame-one"></span><span class="diamond-frame frame-two"></span
@@ -289,6 +289,9 @@
       </main>
     </div>
     <div class="portrait-hint">横屏体验全景人口可视化</div>
+    <script id="screen-data" type="application/json">
+      /*__SCREEN_DATA_JSON__*/
+    </script>
     <script>
       /*__D3__*/
     </script>

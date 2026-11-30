@@ -1,0 +1,108 @@
+{
+  "source": "观澜本地演示样本",
+  "companies": [
+    {
+      "id": "hengshui-base",
+      "name": "衡水辣椒种植基地",
+      "plots": [
+        {
+          "id": "jizhou-01",
+          "name": "冀州一号地块",
+          "reading": {
+            "soilTemperature": 26.8,
+            "soilHumidity": 48.5,
+            "illuminance": 175,
+            "airTemperature": 30.8,
+            "airHumidity": 37.6,
+            "carbonDioxide": 59.3,
+            "growth": 48.5,
+            "status": "好",
+            "stage": "发芽期",
+            "switches": [true, false, true, true, false]
+          }
+        },
+        {
+          "id": "jizhou-02",
+          "name": "冀州二号地块",
+          "reading": {
+            "soilTemperature": 25.7,
+            "soilHumidity": 51.3,
+            "illuminance": 191,
+            "airTemperature": 29.6,
+            "airHumidity": 43.2,
+            "carbonDioxide": 60.1,
+            "growth": 60.2,
+            "status": "好",
+            "stage": "坐果期",
+            "switches": [true, true, true, false, false]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gucheng-coop",
+      "name": "故城辣椒种植合作社",
+      "plots": [
+        {
+          "id": "gucheng-01",
+          "name": "故城一号地块",
+          "reading": {
+            "soilTemperature": 24.3,
+            "soilHumidity": 46.9,
+            "illuminance": 162,
+            "airTemperature": 28.5,
+            "airHumidity": 42.1,
+            "carbonDioxide": 57.2,
+            "growth": 73.2,
+            "status": "好",
+            "stage": "膨果期",
+            "switches": [false, false, false, true, false]
+          }
+        },
+        {
+          "id": "gucheng-02",
+          "name": "故城二号地块",
+          "reading": {
+            "soilTemperature": 25.4,
+            "soilHumidity": 50.1,
+            "illuminance": 188,
+            "airTemperature": 29.1,
+            "airHumidity": 40.8,
+            "carbonDioxide": 58.7,
+            "growth": 92.6,
+            "status": "好",
+            "stage": "成熟期",
+            "switches": [true, true, false, true, false]
+          }
+        }
+      ]
+    }
+  ],
+  "shipments": [
+    {
+      "year": 2019,
+      "inbound": 54,
+      "outbound": 40
+    },
+    {
+      "year": 2020,
+      "inbound": 62,
+      "outbound": 82
+    },
+    {
+      "year": 2021,
+      "inbound": 83,
+      "outbound": 50
+    },
+    {
+      "year": 2022,
+      "inbound": 65,
+      "outbound": 90
+    },
+    {
+      "year": 2023,
+      "inbound": 45,
+      "outbound": 50
+    }
+  ]
+}

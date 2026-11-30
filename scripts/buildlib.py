@@ -3,6 +3,7 @@
 from pathlib import Path
 import base64, hashlib, html as html_module, io, json, mimetypes, re, shutil, subprocess
 from PIL import Image, ImageDraw, ImageOps, ImageFilter, __version__ as PIL_VERSION
+from scene_data import validate_scene_data
 
 ROOT = Path(__file__).resolve().parents[1]
 MIME_TYPES = mimetypes.MimeTypes()
@@ -77,6 +78,31 @@ def load_registry(path=None):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def load_screen_data(path):
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError(f"Duplicate JSON field: {key}")
+            fields[key] = value
+        return fields
+
+    try:
+        data = json.loads(
+            path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields
+        )
+        if not isinstance(data, dict):
+            raise ValueError("Scene data must be a JSON object")
+        validate_scene_data(path.parent.name, data)
+        return (
+            json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            .replace("<", r"\u003c")
+            .replace("/*__", r"\u002f*__")
+        )
+    except (ValueError, OSError) as error:
+        raise ValueError(f"{path}: {error}") from error
 
 
 def cached(name, inputs, producer, suffix):
@@ -484,6 +510,11 @@ class Builder:
                 lambda m: text + (";" if m.group(1) else ""),
                 content,
             ).replace(marker, text)
+        data_marker = "/*__SCREEN_DATA_JSON__*/"
+        if data_marker in content:
+            content = content.replace(
+                data_marker, load_screen_data(source / "data.json")
+            )
         self.finish(entry["id"] + ".html", content, extra_notices)
 
     def home(self, entries):

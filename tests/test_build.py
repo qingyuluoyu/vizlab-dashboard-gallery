@@ -58,6 +58,89 @@ class RegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
             Builder(temp, "web").finish("bad.html", "/*__MISSING__*/")
 
+    def test_screen_data_is_inert_json_in_both_build_modes(self):
+        for mode in ("web", "standalone"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
+                builder = Builder(temp, mode)
+                entry = next(
+                    row for row in load_registry() if row["id"] == "population"
+                )
+                builder.screen(entry)
+                page = (Path(temp) / "population.html").read_text(encoding="utf-8")
+                block = re.search(
+                    r'<script id="screen-data" type="application/json">\s*(.*?)\s*</script>',
+                    page,
+                    flags=re.S,
+                )
+                self.assertIsNotNone(block)
+                data = (ROOT / "src/screens/population/data.json").read_text(
+                    encoding="utf-8"
+                )
+                self.assertEqual(json.loads(block.group(1)), json.loads(data))
+
+    def test_screen_data_rejects_invalid_shapes_and_escapes_tags(self):
+        from buildlib import load_screen_data
+
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "data.json"
+            for invalid in ("[]", '{"a": NaN}', '{"id": 1, "id": 2}'):
+                source.write_text(invalid, encoding="utf-8")
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    load_screen_data(source)
+            text = {"label": "</script><script>中文</script>/*__SCREEN_CSS__*/"}
+            source.write_text(json.dumps(text, ensure_ascii=False), encoding="utf-8")
+            serialized = load_screen_data(source)
+            self.assertNotIn("<", serialized)
+            self.assertNotIn("/*__", serialized)
+            self.assertEqual(json.loads(serialized), text)
+
+    def test_known_scene_data_rejects_invalid_identifiers_and_measurements(self):
+        from buildlib import load_screen_data
+
+        for scene, invalid_update in (
+            ("population", lambda data: data["annual"][0].update(year="<b>")),
+            (
+                "population",
+                lambda data: data["annual"][0]["provinces"]["北京市"].update(
+                    population="<b>"
+                ),
+            ),
+            (
+                "population",
+                lambda data: data["annual"][0]["provinces"].update(
+                    {"北京": {"population": 2189, "urbanization": 60}}
+                ),
+            ),
+            (
+                "chili-monitor",
+                lambda data: data["companies"][1].update(id=data["companies"][0]["id"]),
+            ),
+            (
+                "chili-monitor",
+                lambda data: data["companies"][1]["plots"][0].update(
+                    id=data["companies"][0]["plots"][0]["id"]
+                ),
+            ),
+            (
+                "chili-monitor",
+                lambda data: data["shipments"][0].update(inbound=-1),
+            ),
+        ):
+            with self.subTest(
+                scene=scene, update=invalid_update
+            ), tempfile.TemporaryDirectory() as temp:
+                source = Path(temp) / scene / "data.json"
+                source.parent.mkdir()
+                data = json.loads(
+                    (ROOT / "src/screens" / scene / "data.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                invalid_update(data)
+                source.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_screen_data(source)
+
     def test_gallery_brand_is_shared_by_home_and_scene_icons(self):
         for mode, prefix in [
             ("web", "_assets/guanlan-logo."),

@@ -272,13 +272,12 @@
   earthGroup.add(countryGroup);
   const countryFragment = `uniform sampler2D dayMap;uniform sampler2D normalMap;uniform float density;uniform float selected;uniform float distribution;uniform float dimmed;varying vec2 vUv;varying vec3 vNormal;void main(){vec3 land=texture2D(dayMap,vUv).rgb;vec3 n=texture2D(normalMap,vUv).rgb;float l=dot(land,vec3(.3,.58,.12));float relief=(n.r-.5)*.6+(n.g-.5)*.3;float lighting=.78+max(dot(normalize(vNormal),normalize(vec3(-.4,.8,1.))),0.)*.22;vec3 ice=mix(vec3(.23,.43,.66),vec3(.53,.76,.96),clamp(l*.8+.24+relief,0.,1.));vec3 heat=mix(vec3(.12,.35,.55),vec3(.76,.93,1.),density);vec3 c=mix(ice,heat,distribution*.7)*lighting;c+=vec3(.16,.19,.2)*selected;c*=1.-dimmed*.55;gl_FragColor=vec4(c,.94);}`;
   geometryFeatures.forEach((feature) => {
-    const name = feature.properties.name,
-      pop = pPopulation[name] || 100;
+    const name = feature.properties.name;
     const material = new THREE.ShaderMaterial({
       uniforms: {
         dayMap: { value: day },
         normalMap: { value: normal },
-        density: { value: Math.max(0.1, Math.min(1, Math.sqrt(pop / 12601))) },
+        density: { value: 0 },
         selected: { value: 0 },
         distribution: { value: 0 },
         dimmed: { value: 0 },
@@ -523,7 +522,9 @@
     provinces.forEach((p) => {
       p.material.uniforms.selected.value = p.name === selectedName ? 1 : 0;
       p.material.uniforms.dimmed.value = regionNames && !regionNames.includes(p.name) ? 1 : 0;
-      p.material.uniforms.distribution.value = mode === 'distribution' ? 1 : 0;
+      p.material.uniforms.distribution.value = Number(
+        mode === 'distribution' && Boolean(pProvinceSample(p.name)),
+      );
     });
     dirty = true;
   }
@@ -584,7 +585,7 @@
       stage.style.cursor = 'pointer';
       pTip(
         event,
-        `<strong>${name}</strong><div class="tip-line"><span>常住人口</span><b>${(pPopulation[name] || 0).toLocaleString()} 万人</b></div><div class="tip-subtle">点击查看人口结构 · 拖动旋转地球</div>`,
+        `<strong>${pEsc(name)}</strong><div class="tip-line"><span>常住人口</span><b>${pPopulationLabel(name)}</b></div><div class="tip-subtle">点击查看省份样本 · 拖动旋转地球</div>`,
       );
     } else {
       hoverName = null;
@@ -660,6 +661,16 @@
       flowGroup.visible = next === 'flow';
       cityGroup.visible = next !== 'provinces';
       regionNames = null;
+      if (next === 'distribution') {
+        const max = pProvinceRows().reduce(
+          (peak, { sample }) => Math.max(peak, sample.population),
+          1,
+        );
+        for (const province of provinces) {
+          const population = pProvinceSample(province.name)?.population ?? 0;
+          province.material.uniforms.density.value = Math.sqrt(population / max);
+        }
+      }
       updateHighlight();
     },
     setPaused(value) {

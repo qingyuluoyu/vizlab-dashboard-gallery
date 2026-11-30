@@ -87,7 +87,7 @@
       class="chili-shipments-chart"
       viewBox="0 0 344 164"
       role="img"
-      aria-label="2019年至2023年辣椒出入库货值柱状图"
+      aria-label="辣椒出入库货值柱状图"
     >
       <defs>
         <linearGradient
@@ -115,36 +115,10 @@
           <stop offset="1" stop-color="#075359" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <path class="chili-chart-axis" d="M0 .5h344M0 139.5h344" />
-      <path class="chili-chart-guide" d="M1 35.5h343M1 70.5h343M1 104.5h343" />
-      <g class="chili-chart-numbers" text-anchor="start">
-        <text x="4" y="14">120</text>
-        <text x="4" y="49">80</text>
-        <text x="4" y="84">60</text>
-        <text x="4" y="119">40</text>
-        <text x="4" y="157">0</text>
-      </g>
-      <g fill="url(#chili-outbound-bar)" data-chili-bars="outbound">
-        <rect x="27" y="105" width="10" height="34"><title>2019年出库：40亿元</title></rect>
-        <rect x="92" y="37" width="10" height="102"><title>2020年出库：82亿元</title></rect>
-        <rect x="156" y="88" width="10" height="51"><title>2021年出库：50亿元</title></rect>
-        <rect x="220" y="24" width="10" height="115"><title>2022年出库：90亿元</title></rect>
-        <rect x="285" y="88" width="10" height="51"><title>2023年出库：50亿元</title></rect>
-      </g>
-      <g fill="url(#chili-inbound-bar)" data-chili-bars="inbound">
-        <rect x="43" y="83" width="10" height="56"><title>2019年入库：54亿元</title></rect>
-        <rect x="108" y="70" width="10" height="69"><title>2020年入库：62亿元</title></rect>
-        <rect x="172" y="36" width="10" height="103"><title>2021年入库：83亿元</title></rect>
-        <rect x="236" y="64" width="10" height="75"><title>2022年入库：65亿元</title></rect>
-        <rect x="301" y="96" width="10" height="43"><title>2023年入库：45亿元</title></rect>
-      </g>
-      <g class="chili-chart-numbers" text-anchor="middle">
-        <text x="40" y="158">2019</text>
-        <text x="104" y="158">2020</text>
-        <text x="168" y="158">2021</text>
-        <text x="232" y="158">2022</text>
-        <text x="301" y="158">2023年</text>
-      </g>
+      <g text-anchor="end" data-chili-grid></g>
+      <g fill="url(#chili-outbound-bar)" data-chili-bars="outbound"></g>
+      <g fill="url(#chili-inbound-bar)" data-chili-bars="inbound"></g>
+      <g class="chili-chart-numbers" text-anchor="middle" data-chili-years></g>
     </svg>
   </section>
 

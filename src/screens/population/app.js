@@ -7,8 +7,13 @@ const pEsc = (s) =>
   );
 const pIcon = (n) => `<svg class="p-icon" aria-hidden="true"><use href="#p-${n}"/></svg>`;
 const pReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pData = JSON.parse(document.getElementById('screen-data').textContent);
+const pYears = [...pData.annual].sort((a, b) => b.year - a.year);
+const pAnnual = new Map(pYears.map((sample) => [sample.year, sample]));
+const pGender = pYears.filter(({ genderRatio }) => Number.isFinite(genderRatio));
+const pHistory = [...pData.history].sort((a, b) => a.year - b.year);
 let pScale = 1,
-  pYear = 2022,
+  pYear = pYears[0].year,
   regionSelected = 2,
   ageSelected = 2,
   pMode = 'flow',
@@ -16,12 +21,6 @@ let pScale = 1,
   pToastTimer,
   pLastFocus = null;
 const pSeries = { population: true, growth: true };
-const pGender = [
-  { year: 2022, value: 105.11 },
-  { year: 2021, value: 89.31 },
-  { year: 2020, value: 79.23 },
-  { year: 2019, value: 98.21 },
-];
 const pHouseholds = [
   { name: '家庭户总数', value: 40.11, unit: '万户', ratio: 46 },
   { name: '集体户总数', value: 50.11, unit: '万户', ratio: 61 },
@@ -40,15 +39,6 @@ const pComposition = [
   { name: '城镇人口', value: 8517, icon: 'city' },
   { name: '农村人口', value: 9517, icon: 'village' },
 ];
-const pHistory = [
-  { year: 1963, population: 79, growth: 1.6 },
-  { year: 1964, population: 132, growth: 2.1 },
-  { year: 1982, population: 194, growth: 1.5 },
-  { year: 1990, population: 186, growth: 1.0 },
-  { year: 2000, population: 231, growth: 0.55 },
-  { year: 2010, population: 270, growth: 0.8 },
-  { year: 2020, population: 292, growth: 0.3 },
-];
 const pAges = [
   { name: '20岁以下', value: 90 },
   { name: '21-40', value: 70 },
@@ -56,42 +46,6 @@ const pAges = [
   { name: '61-80', value: 50 },
   { name: '81岁以上', value: 40 },
 ];
-const pPopulation = {
-  北京市: 2189,
-  天津市: 1387,
-  河北省: 7461,
-  山西省: 3491,
-  内蒙古自治区: 2405,
-  辽宁省: 4259,
-  吉林省: 2407,
-  黑龙江省: 3185,
-  上海市: 2487,
-  江苏省: 8475,
-  浙江省: 6457,
-  安徽省: 6103,
-  福建省: 4154,
-  江西省: 4519,
-  山东省: 10152,
-  河南省: 9937,
-  湖北省: 5775,
-  湖南省: 6644,
-  广东省: 12601,
-  广西壮族自治区: 5013,
-  海南省: 1008,
-  重庆市: 3205,
-  四川省: 8367,
-  贵州省: 3856,
-  云南省: 4721,
-  西藏自治区: 365,
-  陕西省: 3953,
-  甘肃省: 2502,
-  青海省: 592,
-  宁夏回族自治区: 720,
-  新疆维吾尔自治区: 2585,
-  台湾省: 2356,
-  香港特别行政区: 747,
-  澳门特别行政区: 68,
-};
 const pRegionMembers = [
   [
     '北京市',
@@ -123,6 +77,22 @@ const pRegionMembers = [
   ['山西省', '安徽省', '江西省', '河南省', '湖北省', '湖南省'],
 ];
 const pProvinceFeatures = POPULATION_CHINA.features.filter((f) => f.properties.name);
+function pProvinceSample(name) {
+  return pAnnual.get(pYear).provinces?.[name];
+}
+function pProvinceRows() {
+  return pProvinceFeatures
+    .map(({ properties: { name } }) => ({ name, sample: pProvinceSample(name) }))
+    .filter(({ sample }) => sample);
+}
+function pPopulationLabel(name) {
+  const sample = pProvinceSample(name);
+  return sample ? sample.population.toLocaleString('zh-CN') + ' 万人' : '暂无样本';
+}
+function pUpdateDate() {
+  P('#population-date').textContent = `${pYear} 年样本`;
+}
+pUpdateDate();
 VizLabRuntime.mountStage(P('#population-screen'), 2160, 1200, (scale) => {
   pScale = scale;
 });
@@ -169,7 +139,10 @@ function pGradient(svg, id, colors) {
   return `url(#${id})`;
 }
 function drawGender() {
-  const svg = pChart('#gender-chart');
+  const svg = pChart('#gender-chart')
+    .attr('viewBox', `0 0 480 ${Math.max(160, 35 * pGender.length + 20)}`)
+    .attr('aria-label', '各年性别比演示样本');
+  if (!pGender.length) svg.append('text').attr('x', 21).attr('y', 28).text('暂无性别比样本');
   pGender.forEach((d, i) => {
     const y = 24 + i * 35;
     svg
@@ -177,6 +150,7 @@ function drawGender() {
       .attr('x', 21)
       .attr('y', y + 4)
       .attr('font-size', 16)
+      .attr('font-weight', d.year === pYear ? 700 : 400)
       .attr('fill', '#a2b8ca')
       .text(d.year);
     svg
@@ -186,7 +160,7 @@ function drawGender() {
       .attr('height', 4)
       .attr('width', 310)
       .attr('fill', '#b7cbdb17');
-    const male = 100 + (d.value - 90) * 2.2;
+    const male = Math.min(250, Math.max(0, 100 + (d.genderRatio - 90) * 2.2));
     svg
       .append('rect')
       .attr('x', 70)
@@ -221,7 +195,7 @@ function drawGender() {
       .attr('font-size', 17)
       .attr('font-family', 'DIN Alternate,Arial')
       .attr('letter-spacing', 1)
-      .text(d.value.toFixed(2));
+      .text(d.genderRatio.toFixed(2));
     svg
       .append('rect')
       .attr('class', 'chart-hit')
@@ -235,7 +209,7 @@ function drawGender() {
       .on('pointermove', (e) =>
         pTip(
           e,
-          `<strong>${d.year}年 · 总人口性别比</strong><div class="tip-line"><span>女性基准</span><b>100</b></div><div class="tip-line"><span>男性相对比例</span><b>${d.value.toFixed(2)}</b></div>`,
+          `<strong>${d.year}年 · 总人口性别比</strong><div class="tip-line"><span>女性基准</span><b>100</b></div><div class="tip-line"><span>男性相对比例</span><b>${d.genderRatio.toFixed(2)}</b></div>`,
         ),
       )
       .on('pointerleave', pHideTip)
@@ -333,13 +307,31 @@ function drawHistory() {
       .scalePoint()
       .domain(pHistory.map((d) => d.year))
       .range([65, 391]),
-    y = d3.scaleLinear().domain([0, 350]).range([158, 27]),
-    rate = d3.scaleLinear().domain([0, 3]).range([158, 27]);
+    y = d3
+      .scaleLinear()
+      .domain([0, d3.max(pHistory, (d) => d.population) || 1])
+      .nice(4)
+      .range([158, 27]),
+    rate = d3
+      .scaleLinear()
+      .domain([
+        Math.min(0, d3.min(pHistory, (d) => d.growth) ?? 0),
+        Math.max(0, d3.max(pHistory, (d) => d.growth) ?? 0),
+      ])
+      .nice(4)
+      .range([158, 27]);
+  if (!pHistory.length) {
+    svg.append('text').attr('x', 43).attr('y', 53).text('暂无历年样本');
+    return;
+  }
+  const hitWidth = Math.min(46, x.step());
+  const barWidth = Math.min(12, hitWidth * 0.65);
+  const labelInterval = Math.ceil(pHistory.length / 8);
   const fill = pGradient(svg, 'history-bars', [
     [0, '#95cbdc', 0.9],
     [1, '#7392a4', 0.17],
   ]);
-  [0, 88, 175, 263, 350].forEach((v) => {
+  y.ticks(4).forEach((v) => {
     svg
       .append('line')
       .attr('class', 'grid')
@@ -357,7 +349,7 @@ function drawHistory() {
   });
   svg.append('text').attr('x', 32).attr('y', 14).attr('font-size', 12).text('万人');
   svg.append('text').attr('x', 438).attr('y', 14).attr('font-size', 12).text('%');
-  [0, 0.75, 1.5, 2.25, 3].forEach((v) =>
+  rate.ticks(4).forEach((v) =>
     svg
       .append('text')
       .attr('x', 438)
@@ -372,10 +364,10 @@ function drawHistory() {
       .data(pHistory)
       .join('rect')
       .attr('class', 'history-bar')
-      .attr('x', (d) => x(d.year) - 6)
+      .attr('x', (d) => x(d.year) - barWidth / 2)
       .attr('y', (d) => y(d.population))
       .attr('height', (d) => 158 - y(d.population))
-      .attr('width', 12)
+      .attr('width', barWidth)
       .attr('fill', fill);
   if (pSeries.growth)
     svg
@@ -397,20 +389,21 @@ function drawHistory() {
     .attr('y1', 158)
     .attr('y2', 158)
     .attr('stroke', '#9eb8c54d');
-  pHistory.forEach((d) => {
-    svg
-      .append('text')
-      .attr('x', x(d.year))
-      .attr('y', 181)
-      .attr('font-size', 12)
-      .attr('text-anchor', 'middle')
-      .text(d.year);
+  pHistory.forEach((d, index) => {
+    if (index % labelInterval === 0 || index === pHistory.length - 1)
+      svg
+        .append('text')
+        .attr('x', x(d.year))
+        .attr('y', 181)
+        .attr('font-size', 12)
+        .attr('text-anchor', 'middle')
+        .text(d.year);
     svg
       .append('rect')
       .attr('class', 'chart-hit')
-      .attr('x', x(d.year) - 23)
+      .attr('x', x(d.year) - hitWidth / 2)
       .attr('y', 24)
-      .attr('width', 46)
+      .attr('width', hitWidth)
       .attr('height', 137)
       .on('pointermove', (e) =>
         pTip(
@@ -544,14 +537,11 @@ function pDetail(kind, selected) {
   }[kind];
   let html = '';
   if (kind === 'gender') {
-    const year = selected || pYear;
+    const year = selected ?? pYear;
+    const ratio = pAnnual.get(year)?.genderRatio;
     html =
-      pStats([
-        ['男性人口', '19,517', '万人'],
-        ['女性人口', '17,234', '万人'],
-        [`${year}年性别比`, (pGender.find((d) => d.year === year)?.value || 105.11).toFixed(2), ''],
-      ]) +
-      `<table class="p-table"><thead><tr><th>统计年份</th><th>性别比（女性=100）</th><th>统计口径</th></tr></thead><tbody>${pGender.map((d) => `<tr><td>${d.year}</td><td>${d.value.toFixed(2)}</td><td>总人口性别比</td></tr>`).join('')}</tbody></table>`;
+      pStats([[`${year}年性别比`, ratio?.toFixed(2) ?? '暂无样本', '']]) +
+      `<table class="p-table"><thead><tr><th>统计年份</th><th>性别比（女性=100）</th><th>统计口径</th></tr></thead><tbody>${pGender.map((d) => `<tr><td>${d.year}</td><td>${d.genderRatio.toFixed(2)}</td><td>总人口性别比</td></tr>`).join('')}</tbody></table>`;
   } else if (kind === 'household') {
     html =
       pStats([
@@ -579,6 +569,10 @@ function pDetail(kind, selected) {
       `<table class="p-table"><thead><tr><th>统计类别</th><th>人口数量</th><th>单位</th></tr></thead><tbody>${pComposition.map((d) => `<tr><td>${d.name}</td><td>${d.value}</td><td>万人</td></tr>`).join('')}</tbody></table>`;
   } else if (kind === 'history') {
     const d = pHistory.find((d) => d.year === selected) || pHistory[pHistory.length - 1];
+    if (!d) {
+      pDialog(title, '<p class="p-dialog-note">暂无历年样本</p>' + pNote);
+      return;
+    }
     html =
       pStats([
         ['统计年份', d.year, '年'],
@@ -596,7 +590,9 @@ function pDetail(kind, selected) {
       ]) +
       `<table class="p-table"><thead><tr><th>年龄组</th><th>人口数量(万人)</th><th>结构占比</th></tr></thead><tbody>${pAges.map((d) => `<tr><td>${d.name}</td><td>${d.value}</td><td>${((d.value / d3.sum(pAges, (d) => d.value)) * 100).toFixed(1)}%</td></tr>`).join('')}</tbody></table>`;
   }
-  pDialog(title + ' · ' + pYear, html + pNote);
+  const context =
+    kind === 'gender' ? `${selected ?? pYear} 年` : kind === 'history' ? '' : '固定样本';
+  pDialog(context ? title + ' · ' + context : title, html + pNote);
   PA('[data-select-region]').forEach(
     (b) =>
       (b.onclick = () => {
@@ -611,15 +607,22 @@ function showProvince(name, focus = false) {
   window.populationGlobe?.setSelected(name);
   if (focus)
     window.populationGlobe?.focusProvince(feature.properties.center || feature.properties.centroid);
-  const pop = pPopulation[name] || 0;
-  const urban = 55 + ((Number(feature.properties.adcode) / 10000) % 31);
+  const sample = pProvinceSample(name);
+  const readings = sample
+    ? `<p><span>常住人口</span><b>${pPopulationLabel(name)}</b></p><p><span>城镇化率</span><b>${sample.urbanization.toFixed(1)}%</b></p><p><span>统计年份</span><b>${pYear}</b></p><button class="p-button" id="province-detail-button">查看人口结构</button>`
+    : `<p>${pYear} 年暂无省级样本</p>`;
   P('#province-card').innerHTML =
-    `<button class="card-close" id="close-province-card" aria-label="关闭省份详情">×</button><h3>${name}</h3><p><span>常住人口</span><b>${pop.toLocaleString()} 万</b></p><p><span>城镇化率</span><b>${urban.toFixed(1)}%</b></p><p><span>统计年份</span><b>${pYear}</b></p><button class="p-button" id="province-detail-button">查看人口结构</button>`;
+    `<button class="card-close" id="close-province-card" aria-label="关闭省份详情">×</button><h3>${pEsc(name)}</h3>${readings}`;
   P('#province-card').classList.add('open');
   P('#close-province-card').onclick = () => {
+    P('#province-card').replaceChildren();
     P('#province-card').classList.remove('open');
     window.populationGlobe?.setSelected(null);
+    renderProvinceList();
   };
+  renderProvinceList();
+  if (!sample) return;
+  const { population: pop, urbanization: urban } = sample;
   P('#province-detail-button').onclick = () => {
     pDialog(
       name + ' · 人口结构',
@@ -632,21 +635,23 @@ function showProvince(name, focus = false) {
         pNote,
     );
   };
-  renderProvinceList();
 }
 function renderProvinceList() {
   const query = P('#province-search').value.trim();
-  const selected = P('#province-card h3')?.textContent;
-  const rows = pProvinceFeatures
-    .filter((f) => f.properties.name.includes(query))
-    .sort((a, b) => (pPopulation[b.properties.name] || 0) - (pPopulation[a.properties.name] || 0));
+  const selected = P('#province-card.open h3')?.textContent;
+  const available = pProvinceRows();
+  P('#province-export').disabled = !available.length;
+  const rows = available
+    .filter(({ name }) => name.includes(query))
+    .sort((a, b) => b.sample.population - a.sample.population);
   P('#province-list').innerHTML =
     rows
       .map(
-        (f) =>
-          `<button data-province="${f.properties.name}" class="${f.properties.name === selected ? 'selected' : ''}"><span>${f.properties.name}</span><strong>${(pPopulation[f.properties.name] || 0).toLocaleString()}<small>万人</small></strong></button>`,
+        ({ name, sample }) =>
+          `<button data-province="${pEsc(name)}" class="${name === selected ? 'selected' : ''}"><span>${pEsc(name)}</span><strong>${sample.population.toLocaleString('zh-CN')}<small>万人</small></strong></button>`,
       )
-      .join('') || '<p class="p-dialog-note">没有符合条件的省份</p>';
+      .join('') ||
+    `<p class="p-dialog-note">${available.length ? '没有符合条件的省份' : `${pYear} 年暂无省级样本`}</p>`;
 }
 renderProvinceList();
 P('#province-search').oninput = renderProvinceList;
@@ -658,19 +663,20 @@ function setMapMode(mode) {
     b.setAttribute('aria-pressed', active);
   });
   P('#province-drawer').classList.toggle('open', mode === 'provinces');
-  P('#map-legend').hidden = mode !== 'distribution';
+  const legend = P('#map-legend');
+  const available = pProvinceRows().length > 0;
+  legend.hidden = mode !== 'distribution';
+  legend.toggleAttribute('data-empty', !available);
+  legend.querySelector('span').textContent = available ? '常住人口样本' : `${pYear} 年暂无省级样本`;
   window.populationGlobe?.setMode(mode);
   if (mode === 'provinces') P('#province-search').focus();
 }
 function pExport() {
-  const rows = pProvinceFeatures.map((f) => [
-    f.properties.name,
-    pPopulation[f.properties.name] || 0,
-    pYear,
-  ]);
+  const rows = pProvinceRows().map(({ name, sample }) => [name, sample.population, pYear]);
+  if (!rows.length) return;
   const csv =
     '\uFEFF' +
-    [['省级地区', '常住人口(万人)', '展示年份'], ...rows]
+    [['省级地区', '常住人口(万人)', '样本年份'], ...rows]
       .map((row) => row.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(','))
       .join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -684,16 +690,22 @@ function pExport() {
 function showYearPicker() {
   pDialog(
     '统计年份与显示设置',
-    `<div class="p-form-row"><label>统计年份<select id="stat-year">${[2022, 2021, 2020, 2019].map((y) => `<option ${pYear === y ? 'selected' : ''}>${y}</option>`).join('')}</select></label><label>地球视觉模式<select id="stat-mode"><option value="flow" ${pMode === 'flow' ? 'selected' : ''}>人口流动</option><option value="distribution" ${pMode === 'distribution' ? 'selected' : ''}>人口分布</option><option value="provinces" ${pMode === 'provinces' ? 'selected' : ''}>各省数据</option></select></label></div><div class="p-detail-grid"><div><label>地球交互</label><strong>拖动旋转 / 滚轮缩放</strong></div><div><label>图表交互</label><strong>悬浮提示 / 点击展开</strong></div></div><div class="p-dialog-actions"><button class="p-button" id="about-population">项目说明</button><button class="p-button primary" id="apply-stat-settings">应用设置</button></div>` +
+    `<div class="p-form-row"><label>统计年份<select id="stat-year">${pYears.map(({ year }) => `<option ${pYear === year ? 'selected' : ''}>${year}</option>`).join('')}</select></label><label>地球视觉模式<select id="stat-mode"><option value="flow" ${pMode === 'flow' ? 'selected' : ''}>人口流动</option><option value="distribution" ${pMode === 'distribution' ? 'selected' : ''}>人口分布</option><option value="provinces" ${pMode === 'provinces' ? 'selected' : ''}>各省数据</option></select></label></div><div class="p-detail-grid"><div><label>地球交互</label><strong>拖动旋转 / 滚轮缩放</strong></div><div><label>图表交互</label><strong>悬浮提示 / 点击展开</strong></div></div><div class="p-dialog-actions"><button class="p-button" id="about-population">项目说明</button><button class="p-button primary" id="apply-stat-settings">应用设置</button></div>` +
       pNote,
   );
   P('#apply-stat-settings').onclick = () => {
     pYear = +P('#stat-year').value;
-    P('#population-date').textContent = `${pYear}.05.10`;
+    pUpdateDate();
+    P('#province-card').replaceChildren();
+    P('#province-card').classList.remove('open');
+    window.populationGlobe?.setSelected(null);
+    pHideTip();
+    renderProvinceList();
+    drawGender();
     const mode = P('#stat-mode').value;
-    setMapMode(mode);
     closePDialog();
-    pToast(`已切换至 ${pYear} 年展示视图`);
+    setMapMode(mode);
+    pToast(`已切换至 ${pYear} 年样本`);
   };
   P('#about-population').onclick = () =>
     pDialog(
